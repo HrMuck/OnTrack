@@ -18,6 +18,7 @@
    of a real running track as the one accent.
    =========================================================== */
 :root{
+  --track:#B84700; --track-d:#A94000; --on-accent:#fff;
   /* OnTrack brand, taken from the Canva brand board:
      charcoal #1E1E1E, burnt orange #B84700, light grey #EBEBEB, white */
   --pine:#1E1E1E; --pine-2:#2F2F2F; --pine-3:#4A4A4A; --pine-l:#E2E2E2;
@@ -60,14 +61,14 @@ ul,ol{list-style:none}
 
 /* ---------- App shell ---------- */
 .app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;background:#1E1E1E;color:#fff;display:flex;flex-direction:column;padding:30px 16px 16px;z-index:20}
+.side{position:sticky;top:0;height:100vh;background:var(--pine);overflow-y:auto;color:#fff;display:flex;flex-direction:column;padding:30px 16px 16px;z-index:20}
 .side-brand{padding:0 10px}
 .nav{display:flex;flex-direction:column;gap:2px;margin-top:32px}
 .nav button{display:flex;align-items:center;gap:13px;padding:11px 12px;border:0;background:none;color:rgba(255,255,255,.7);border-radius:12px;font-weight:500;font-size:14.5px;text-align:left;transition:background .15s,color .15s;position:relative}
 .nav button:hover{background:rgba(255,255,255,.06);color:#fff}
 .nav button[aria-current=page]{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 3px 0 0 var(--amber)}
 .nav button[aria-current=page] .ic{color:var(--amber)}
-.badge{margin-left:auto;background:var(--amber);color:#fff;font-size:11.5px;font-weight:700;border-radius:99px;min-width:21px;height:21px;display:grid;place-items:center;padding:0 6px}
+.badge{margin-left:auto;background:var(--amber);color:var(--on-accent);font-size:11.5px;font-weight:700;border-radius:99px;min-width:21px;height:21px;display:grid;place-items:center;padding:0 6px}
 .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
 .side-cramp{display:flex;align-items:center;gap:12px;border:1.5px solid rgba(255,255,255,.22);background:none;color:#fff;border-radius:14px;padding:11px 12px;font-weight:600;font-size:14px;text-align:left;transition:background .15s,border-color .15s}
 .side-cramp:hover{background:rgba(184,50,79,.18);border-color:#E58A9E}
@@ -114,7 +115,7 @@ ul,ol{list-style:none}
 .btn:hover{background:var(--pine-2)}
 .btn:active{transform:translateY(1px)}
 .btn .ic{width:18px;height:18px}
-.btn.amber{background:var(--amber);color:#fff}
+.btn.amber{background:var(--amber);color:var(--on-accent)}
 .btn.amber:hover{background:var(--amber-d)}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn.ghost:hover{background:var(--paper);border-color:var(--moss-2)}
@@ -183,7 +184,7 @@ body.nolens .lensrow:not(:has(.tag)){display:none}
   background:
     radial-gradient(rgba(0,0,0,.11) .8px,transparent 1.3px) 0 0/5px 5px,
     radial-gradient(rgba(255,255,255,.08) .8px,transparent 1.3px) 2px 3px/7px 7px,
-    linear-gradient(180deg,#BE4A02,#B04300);
+    linear-gradient(180deg,var(--track),var(--track-d));
   border-top:3px solid #fff;border-bottom:3px solid #fff;
   box-shadow:0 0 0 6px #2E2E2C,0 18px 36px rgba(0,0,0,.4)}
 .track::after{content:'';position:absolute;top:0;bottom:0;right:calc(var(--lpr) + 16px);width:14px;background:repeating-conic-gradient(#fff 0 25%,#1E1E1E 0 50%) 0 0/7px 7px;pointer-events:none;z-index:1}
@@ -681,6 +682,151 @@ input[type=range]:disabled{opacity:.7}
   .notes{grid-template-columns:1fr}
 }
 
+/* ---------- v6: navigation groups, dashboard, chat, connect, brand ---------- */
+.ng-h .ng-c{margin-left:auto;width:15px;height:15px;transform:rotate(90deg);transition:transform .2s;opacity:.55}
+.ng.open .ng-c{transform:rotate(-90deg)}
+.ng.here>.ng-h{color:#fff}
+.ng-b{display:none;flex-direction:column;gap:1px;margin:2px 0 8px 21px;padding-left:12px;border-left:1px solid rgba(255,255,255,.14)}
+.ng.open .ng-b{display:flex}
+.nav .ng-b button{padding:8px 12px;font-size:14px}
+.lens-tg.cur{background:rgba(255,255,255,.1);color:#fff}
+.subnav{display:none}
+.dash2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.dash2>.panel{margin:0}
+.dl li{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.dl li:first-child{border-top:0;padding-top:2px}
+.dl-d{width:48px;height:52px;border-radius:14px;background:var(--mist);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.dl-d b{font-size:19px;font-weight:600;line-height:1}
+.dl-d small{font-size:11.5px;color:var(--moss)}
+.dl-t{flex:1;min-width:0}
+.dl-t b{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.dl-t small{display:block;font-size:12.5px;color:var(--moss)}
+.cal-h{margin-bottom:10px;font-size:14.5px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal small{text-align:center;font-size:11.5px;color:var(--moss);padding-bottom:4px}
+.cd{aspect-ratio:1/.86;border:0;border-radius:10px;background:var(--mist);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:500}
+.cd:hover{background:var(--mist-2)}
+.cd i{display:flex;gap:2px;height:5px}
+.cd i b{width:5px;height:5px;border-radius:50%}
+.cd.today{box-shadow:inset 0 0 0 2px var(--amber)}
+.cd.sel{background:var(--pine);color:#fff}
+.cal-day{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.cal-day li{display:flex;align-items:center;gap:9px;font-size:13.5px;padding:4px 0}
+.cal-day li>b{width:8px;height:8px;border-radius:50%;flex:none}
+.linkbtn{border:0;background:none;color:var(--amber-ink);font-weight:600;text-decoration:underline;text-underline-offset:2px;padding:0;font-size:inherit;cursor:pointer;text-align:left}
+.linkbtn.plain{color:var(--ink);font-weight:500}
+.glance{margin-top:14px}
+.glance:first-of-type{margin-top:4px}
+.glance .krl{margin-bottom:7px}
+.glance-f{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.glance-f p{font-size:13.5px;color:var(--moss)}
+.glance-f p b{font-size:20px;color:var(--ink);font-weight:600}
+.main.is-chat{padding-top:20px;padding-bottom:20px}
+.chat{max-width:780px;margin:0 auto;min-height:calc(100vh - 40px);display:flex;flex-direction:column}
+.chat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.chat-top span{display:flex;align-items:center;gap:10px}
+.chat-top span>.ic{color:var(--amber)}
+.chat-top b{font-weight:600}
+.chat-top small{color:var(--moss);font-size:13px}
+.chat-body{flex:1;padding:24px 0 20px}
+.chat-empty{text-align:center;padding:9vh 0 10px}
+.ce-mark{width:58px;height:58px;border-radius:18px;background:var(--pine);color:var(--amber);display:grid;place-items:center;margin:0 auto 18px}
+.ce-mark .ic{width:28px;height:28px}
+.chat-empty h2{font-size:32px;font-weight:600;line-height:1.15}
+.chat-empty p{color:var(--moss);margin:10px auto 30px;max-width:46ch}
+.sugs{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+.sugs button{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 16px;transition:border-color .15s}
+.sugs button:hover{border-color:var(--amber)}
+.sugs b{display:block;font-weight:600;font-size:14.5px}
+.sugs small{color:var(--moss);font-size:13px}
+.m-u{display:flex;justify-content:flex-end;margin:20px 0 12px}
+.m-u p{background:var(--pine);color:#fff;border-radius:18px 18px 4px 18px;padding:10px 16px;max-width:78%;font-size:15px}
+.m-a{display:flex;gap:12px}
+.m-av{width:32px;height:32px;border-radius:50%;background:var(--amber-2);color:var(--amber);display:grid;place-items:center;flex:none}
+.m-av .ic{width:17px;height:17px}
+.m-a>div{font-size:15px;line-height:1.65;padding-top:4px;min-width:0}
+.composer{position:sticky;bottom:16px;display:flex;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:8px 8px 8px 18px;box-shadow:0 12px 32px rgba(0,0,0,.08)}
+.composer:focus-within{border-color:var(--amber)}
+.composer input{flex:1;border:0;outline:none;font-size:16px;background:none;min-width:0;height:42px}
+.send{width:44px;height:44px;border-radius:14px;border:0;background:var(--amber);color:var(--on-accent);display:grid;place-items:center;flex:none}
+.chat-note{text-align:center;font-size:12.5px;color:var(--moss);margin:10px 0 0}
+.ktabs{margin-bottom:22px}
+.kbody .lib-tools{margin-top:0}
+.narrow0{max-width:820px}
+.narrow{max-width:760px;display:flex;flex-direction:column;gap:18px}
+.step-p h3{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sn2{width:26px;height:26px;border-radius:50%;background:var(--pine);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;flex:none}
+.ai-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ai-pick button{border:1.5px solid var(--line);background:var(--paper);border-radius:16px;padding:14px;text-align:left}
+.ai-pick button[aria-pressed=true]{border-color:var(--amber);background:var(--amber-2)}
+.ai-pick b{display:block;font-weight:600;font-size:15px}
+.ai-pick small{font-size:12.5px;color:var(--moss)}
+.perm li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.perm li:first-child{border-top:0;padding-top:0}
+.perm li>span{flex:1}
+.perm b{display:block;font-weight:600;font-size:14px}
+.perm small{display:block;font-size:12.5px;color:var(--moss)}
+.perm .never{color:var(--moss)}
+.perm .never .ic{width:18px;height:18px}
+.lens-tg.dark.sw-only{width:auto;flex:none;padding:4px}
+.ai-steps{counter-reset:s}
+.ai-steps li{counter-increment:s;position:relative;padding:6px 0 6px 34px;font-size:14px;line-height:1.5}
+.ai-steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:22px;height:22px;border-radius:50%;background:var(--mist);font-size:12px;font-weight:600;display:grid;place-items:center}
+.url-row{display:flex;gap:8px;align-items:center;margin:12px 0 8px;background:var(--mist);border-radius:12px;padding:8px 8px 8px 14px}
+.url-row code{flex:1;font-size:13px;overflow-wrap:anywhere}
+.ctx{background:var(--mist);border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.55;max-height:280px;overflow:auto;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0}
+.con-ok{display:flex;align-items:center;gap:12px;background:#E3EEE8;color:#2F5A45;border-radius:16px;padding:14px 16px;font-size:13.5px}
+.con-ok b{display:block;font-weight:600}
+.con-ok>span{flex:1}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed var(--line);border-radius:18px;padding:30px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--amber);background:var(--amber-2)}
+.drop .ic{width:28px;height:28px;color:var(--amber)}
+.drop b{font-weight:600}
+.drop small{color:var(--moss);font-size:13px}
+#brand-status{margin-top:10px}
+.sw-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.swt{width:62px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:4px;display:flex;flex-direction:column;gap:4px;align-items:center}
+.swt::before{content:'';width:100%;height:34px;border-radius:8px;background:var(--c)}
+.swt span{font-size:10.5px;color:var(--moss);letter-spacing:0}
+.roles li{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px}
+.roles li.on{background:var(--mist)}
+.role-b{flex:1;display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;padding:0}
+.role-b b{display:block;font-weight:600;font-size:14px}
+.role-b small{display:block;font-size:12.5px;color:var(--moss)}
+.chip{width:28px;height:28px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.chipsel .chip{width:16px;height:16px;border-radius:5px}
+.roles input[type=color]{width:40px;height:34px;border:0;background:none;padding:0;cursor:pointer}
+.roles code{font-size:12.5px;color:var(--moss);width:64px;letter-spacing:0}
+.bp{display:grid;grid-template-columns:110px 1fr;height:230px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--l)}
+.bp-side{background:var(--d);padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.bp-logo{color:#fff;font-size:12px;font-weight:600;margin-bottom:8px}
+.bp-side i{height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
+.bp-side i.on{background:var(--a)}
+.bp-main{padding:14px;display:flex;flex-direction:column;gap:10px}
+.bp-main>small{font-size:11px;color:#777}
+.bp-hero{background:var(--d);border-radius:12px;padding:10px;color:#fff}
+.bp-hero b{font-size:13px;font-weight:600}
+.bp-track{margin-top:8px;border-top:2px solid #fff;border-bottom:2px solid #fff;background:var(--t)}
+.bp-track span{display:block;height:20px;border-top:1.5px solid #fff;position:relative}
+.bp-track span:first-child{border-top:0}
+.bp-track em{position:absolute;left:30%;top:4px;width:12px;height:12px;border-radius:50%;background:#fff}
+.bp-row{display:flex;gap:8px;align-items:center}
+.bp-btn{background:var(--a);color:#fff;font-size:11px;font-weight:600;padding:6px 10px;border-radius:8px}
+.bp-card{flex:1;height:28px;border-radius:8px;background:#fff}
+@media (max-width:760px){
+  .subnav{display:inline-flex;margin-bottom:16px}
+  .main.is-chat{padding:12px 14px 92px}
+  .is-chat .subnav{margin-bottom:8px}
+  .chat{min-height:calc(100vh - 190px)}
+  .composer{bottom:calc(78px + env(safe-area-inset-bottom))}
+  .sugs{grid-template-columns:1fr}
+  .chat-empty{padding-top:4vh}
+  .chat-empty h2{font-size:24px}
+  .ai-pick{grid-template-columns:1fr}
+  .bp{grid-template-columns:80px 1fr}
+  .dash2{grid-template-columns:1fr;gap:14px;margin-top:14px}
+}
+
 /* ---------- Inbox ---------- */
 .ib{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
 .ibi{display:flex;gap:14px;padding:18px 22px;border-top:1px solid var(--line);align-items:flex-start}
@@ -701,20 +847,11 @@ input[type=range]:disabled{opacity:.7}
 
 /* ---------- Tablet: icon rail ---------- */
 @media (max-width:1180px){
-  :root{--side:84px}
-  .side{padding:26px 12px 14px;align-items:stretch}
-  .side-brand .logo{display:none}
-  .logo-mini{display:flex}
-  .tagline{display:none}
-  .nav button,.side-cramp,.lens-tg,.who-btn{justify-content:center;padding:12px}
-  .nl,.sw,.who-btn>.ic{display:none}
-  .badge{position:absolute;top:4px;right:6px;min-width:18px;height:18px;font-size:10.5px}
-  .reset span{display:none}
-  .reset{justify-content:center}
-  .who-menu{left:0;right:auto}
-  .main{padding:32px 32px 80px}
+  :root{--side:236px}
+  .main{padding:32px 28px 80px}
   .li{grid-template-columns:minmax(0,1fr) 170px 120px 18px}
   .li .dots{display:none}
+  .dash2{grid-template-columns:1fr}
 }
 /* ---------- Mobile ---------- */
 @media (max-width:760px){
@@ -852,6 +989,14 @@ const ICONS = {
   reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 3.8v4.5H9"/>',
   stretch:'<path d="M4 19 10 13l3.5 3.5L20 10"/><path d="M15 10h5v5"/>',
   brain:'<circle cx="6" cy="6.5" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="12.5" r="2.4"/><circle cx="5.5" cy="18.5" r="2.2"/><circle cx="18.5" cy="18" r="2.2"/><path d="M7.7 8l2.6 2.9M16.3 7.6l-2.8 3.2M7.4 17.2l2.9-2.9M16.6 16.6l-2.8-2.4"/>',
+  home:'<path d="M4 11.5 12 5l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5H9v5H5.5A1.5 1.5 0 0 1 4 19z"/>',
+  brush:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.6-1-2.6 0-.9.7-1.5 1.6-1.5h2.1a4 4 0 0 0 4-4C20.5 6.9 16.7 3.5 12 3.5z"/><circle cx="7.8" cy="11" r="1.1"/><circle cx="10.5" cy="7.6" r="1.1"/><circle cx="14.8" cy="7.8" r="1.1"/>',
+  plug:'<path d="M9 3.5v4M15 3.5v4"/><path d="M6.5 7.5h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 16.5v4"/>',
+  send:'<path d="M4.5 12 20 4.5l-4.5 15.5-3.5-6.5z"/><path d="M12 13.5 20 4.5"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  upload:'<path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9"/><path d="M4.5 15v3.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15"/>',
+  copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
+  work:'<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17"/>',
   spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>'
 };
 const ic = (n, cls='') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
@@ -995,7 +1140,8 @@ let S = load() || seed();
 if(!S || S.v !== 3) S = seed();
 const ensureBrain = () => { if(!S.brain) S.brain = seedBrain(); };
 ensureBrain();
-const U = {brain:{filter:'all', q:'', chat:[]}, page:'race', race:'r1', laneFilter:'all', layer:null, fresh:false, menu:false, firstTrack:true};
+S.lanes.forEach(l => { if(!l.due) l.due = ({l1:'2026-12-09', l2:'2026-12-08', l3:'2026-12-11', l5:'2026-12-10', l6:'2026-12-14', l7:'2026-12-09', l10:'2026-12-16', l4:'2026-12-02', l8:'2026-11-28'})[l.id] || '2026-12-15'; });
+const U = {open:{}, last:{}, ktab:'library', aiTool:'claude', brandDraft:null, brandRole:'accent', day:null, brain:{filter:'all', q:'', chat:[]}, page:'home', race:'r1', laneFilter:'all', layer:null, fresh:false, menu:false, firstTrack:true};
 const prevPos = {};
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1302,14 +1448,260 @@ function askBrain(q){
   const a = brainAnswer(q);
   U.brain.chat.push({q, a});
   render();
-  const inp = $('#brain-input'); if(inp){ inp.value = ''; }
-  $('#brain-chat')?.lastElementChild?.scrollIntoView({block:'nearest', behavior:RM ? 'auto' : 'smooth'});
+  const inp = $('#brain-input'); if(inp){ inp.value = ''; inp.focus({preventScroll:true}); }
+  scrollTo({top:document.body.scrollHeight, behavior:RM ? 'auto' : 'smooth'});
+}
+
+
+/* ===========================================================
+   v6: dashboard, split pages, chat, AI connect, brand
+   =========================================================== */
+function subnav(){
+  const g = groupOf(U.page); if(!g || g.pages.length < 2) return '';
+  return `<div class="subnav seg" role="group" aria-label="${g.label}">${g.pages.map(k => `<button aria-pressed="${U.page === k}" data-act="go" data-id="${k}">${PAGES[k].label}</button>`).join('')}</div>`;
+}
+const CO = () => (S.brand && S.brand.company) || 'Vėjas Studio';
+const DUE0 = {l1:'2026-12-09', l2:'2026-12-08', l3:'2026-12-11', l5:'2026-12-10', l6:'2026-12-14', l7:'2026-12-09', l10:'2026-12-16', l4:'2026-12-02', l8:'2026-11-28'};
+function ensureDue(){ S.lanes.forEach(l => { if(!l.due) l.due = DUE0[l.id] || '2026-12-15'; }); }
+const pad = n => String(n).padStart(2, '0');
+const isoOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fmtD = iso => new Date(iso + 'T12:00').toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
+function relDay(iso){
+  const t = new Date(isoOf(new Date()) + 'T12:00'), d = new Date(iso + 'T12:00'), n = Math.round((d - t) / 864e5);
+  return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : n < 0 ? `${-n} days late` : `In ${n} days`;
+}
+const deadlines = v => S.lanes.filter(l => l.status !== 'approved' && (l.runner === v || l.coach === v)).sort((a, b) => a.due.localeCompare(b.due));
+function events(v){
+  const ev = [];
+  deadlines(v).forEach(l => ev.push({d:l.due, t:`${l.runner === v ? 'Due' : 'Coaching'}: ${l.title}`, c:l.runner === v ? 'var(--amber)' : 'var(--baltic)', lane:l.id}));
+  ev.push({d:'2026-12-08', t:`Sprint ${S.sprint.n} ends`, c:'var(--pine)'});
+  ['2026-12-07','2026-12-14','2026-12-21','2026-12-28'].forEach(d => ev.push({d, t:'Weekly check-in opens', c:'#5E8C74'}));
+  if(P(v).lead) ['2026-12-10','2026-12-17'].forEach(d => ev.push({d, t:`1:1 with ${first(P(v).lead)}`, c:'#8C8C8C'}));
+  return ev;
+}
+function calendarHtml(v){
+  const ev = events(v), y = 2026, m = 11, off = (new Date(y, m, 1).getDay() + 6) % 7, today = isoOf(new Date());
+  const sel = U.day || (today.startsWith('2026-12') ? today : '2026-12-08');
+  const cells = [...Array(off)].map(() => '<span></span>').concat([...Array(31)].map((_, i) => {
+    const iso = `2026-12-${pad(i + 1)}`, e = ev.filter(x => x.d === iso);
+    return `<button class="cd ${iso === today ? 'today' : ''} ${iso === sel ? 'sel' : ''}" data-act="day" data-id="${iso}" aria-label="${fmtD(iso)}, ${e.length} events"><span>${i + 1}</span><i>${e.slice(0, 3).map(x => `<b style="background:${x.c}"></b>`).join('')}</i></button>`;
+  }));
+  const dayEv = ev.filter(x => x.d === sel);
+  return `<div class="cal-h"><b>December 2026</b></div>
+    <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d => `<small>${d}</small>`).join('')}${cells.join('')}</div>
+    <div class="cal-day"><p class="flabel">${fmtD(sel)}</p>${dayEv.length ? `<ul>${dayEv.map(x => `<li><b style="background:${x.c}"></b>${x.lane ? `<button class="linkbtn plain" data-act="open-lane" data-id="${x.lane}">${esc(x.t)}</button>` : esc(x.t)}</li>`).join('')}</ul>` : '<p class="muted">Nothing planned.</p>'}</div>`;
+}
+function homeView(){
+  const v = S.viewer, h = new Date().getHours(), dl = deadlines(v).slice(0, 5);
+  const greet = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  return `
+  <div class="phead"><div>${split(greet, first(v))}<p class="psub">${new Date().toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'})}. Here’s what matters for you today.</p></div></div>
+  ${welcomeCard()}
+  <div class="dash2">
+    ${todoPanel()}
+    <section class="panel">
+      <div class="ph"><div><h3>Deadlines</h3><p class="muted">Lanes you run or coach</p></div></div>
+      ${dl.length ? `<ul class="dl">${dl.map(l => `<li><span class="dl-d"><b>${new Date(l.due + 'T12:00').getDate()}</b><small>${new Date(l.due + 'T12:00').toLocaleDateString('en-GB', {month:'short'})}</small></span>
+        <span class="dl-t"><b>${esc(l.title)}</b><small>${relDay(l.due)}, ${l.runner === v ? `coach ${esc(first(l.coach))}` : `you coach ${esc(first(l.runner))}`}</small></span>
+        <button class="btn ghost sm" data-act="open-lane" data-id="${l.id}">Open</button></li>`).join('')}</ul>` : `<div class="empty"><b>No deadlines</b>Nothing is due for you right now.</div>`}
+    </section>
+  </div>
+  <div class="dash2">
+    <section class="panel"><div class="ph"><div><h3>Calendar</h3><p class="muted">Your deadlines, check-ins and 1:1s</p></div>${ic('cal')}</div>${calendarHtml(v)}</section>
+    <section class="panel">
+      <div class="ph"><div><h3>The team at a glance</h3><p class="muted">How far each race has come</p></div></div>
+      ${S.races.map(r => `<div class="glance"><div class="krl"><b>${esc(r.name)}</b><span class="val"><b>${raceP(r)}%</b></span></div><div class="bar"><i style="width:${raceP(r)}%;background:var(--amber)"></i></div></div>`).join('')}
+      <div class="glance-f"><p><b>${S.ledger.reduce((a, e) => a + sum(e.parts), 0)}</b> team points in sprint ${S.sprint.n}</p>
+      <div class="phead-act"><button class="btn sm" data-act="go" data-id="race">Open the race</button><button class="btn ghost sm" data-act="go" data-id="ask">${ic('brain')}Ask the Brain</button></div></div>
+    </section>
+  </div>`;
+}
+function pulseView(){
+  return `<div class="phead"><div>${split('Pulse', 'How we feel')}<p class="psub">A ten-second anonymous check-in each week, and how the whole team is doing.</p></div></div>` + companyBody().split('<!--J-->')[0];
+}
+function journeyView(){
+  return `<div class="phead"><div>${split('Journey', 'From 5 to 24')}<p class="psub">Where ${esc(CO())} is in the change from founders doing everything to the team running it.</p></div></div>` + companyBody().split('<!--J-->')[1];
+}
+function msgHtml(m){
+  const acts = `${(m.a.entries || (m.a.entry ? [m.a.entry] : [])).map(id => { const e = brainEntry(id); return e ? `<button class="btn ghost sm" data-act="open-entry" data-id="${id}">${esc(e.title)}</button>` : ''; }).join('')}${m.a.lane ? `<button class="btn sm" data-act="open-lane" data-id="${m.a.lane}">Open the lane</button>` : ''}${m.a.skill && LESSONS[m.a.skill] ? `<button class="btn ghost sm" data-act="lesson" data-skill="${esc(m.a.skill)}">5-min lesson</button>` : ''}`;
+  return `<div class="m-u"><p>${esc(m.q)}</p></div><div class="m-a"><span class="m-av">${ic('brain')}</span><div><p>${esc(m.a.text)}</p>${acts ? `<div class="ma-acts">${acts}</div>` : ''}</div></div>`;
+}
+function askView(){
+  const msgs = U.brain.chat;
+  const sug = [['What should I work on?','Your next step, from your lanes and reviews'],['How do we write captions?','From the team’s playbooks'],['Who knows Mailchimp?','Find the right person'],['How do I level up?','Your growth path']];
+  return `<div class="chat">
+    <div class="chat-top"><span>${ic('brain')}<b>Ask the Brain</b><small>${esc(CO())}</small></span>${msgs.length ? `<button class="btn ghost sm" data-act="new-chat">New chat</button>` : ''}</div>
+    <div class="chat-body" id="chat-body">
+      ${msgs.length ? msgs.map(msgHtml).join('') : `<div class="chat-empty"><div class="ce-mark">${ic('brain')}</div><h2>How can I help, ${esc(first(S.viewer))}?</h2><p>I know what ${esc(CO())} has saved: playbooks, lessons, who knows what, and your lanes.</p>
+        <div class="sugs">${sug.map(([q, d]) => `<button data-act="brain-chip" data-q="${esc(q)}"><b>${esc(q)}</b><small>${esc(d)}</small></button>`).join('')}</div></div>`}
+    </div>
+    <div class="composer"><label class="sr" for="brain-input">Message the Brain</label><input id="brain-input" placeholder="Ask anything about ${esc(CO())}" autocomplete="off"><button class="send" data-act="brain-ask" aria-label="Send">${ic('send')}</button></div>
+    <p class="chat-note">Answers come from what your team has saved in OnTrack. Want this inside Claude or ChatGPT? <button class="linkbtn" data-act="go" data-id="connect">Connect your AI</button></p>
+  </div>`;
+}
+function knowledgeView(){
+  const tab = U.ktab, v = S.viewer, tips = BRAIN_TIPS[v], B = U.brain;
+  const FIL = {all:'All', playbook:'Playbooks', lesson:'Lessons', example:'Examples', draft:'Drafts', faq:'Answers'};
+  const T = {library:['Library', brainAll().length], people:['Who knows what', experts().length], auto:['Automation', S.brain.auto.length], gaps:['Gaps', S.brain.questions.length + S.brain.auto.filter(a => a.stage === 0).length]};
+  let body = '';
+  if(tab === 'library') body = `<div class="lib-tools"><div class="seg" role="group" aria-label="Filter notes">${Object.entries(FIL).map(([k, lab]) => `<button aria-pressed="${B.filter === k}" data-act="brain-filter" data-id="${k}">${lab}</button>`).join('')}</div><input class="inp lib-q" id="brain-q" data-in="brain-q" placeholder="Search notes" value="${esc(B.q)}" aria-label="Search notes"></div><div id="brain-list">${libList()}</div><div class="lensrow" style="margin-top:18px">${lens('Psychological safety: mistakes are shared, not hidden')}${lens('ADKAR: knowledge and ability')}</div>`;
+  if(tab === 'people') body = `<div class="cols even" style="margin-top:0">
+    <section class="panel"><div class="ph"><div><h3>Who knows what</h3><p class="muted">The go-to person for each skill</p></div></div><ul class="experts">${experts().slice(0, 8).map(([skill, x]) => `<li>${av(x.p, 'sm')}<span><b>${esc(skill)}</b><small>${esc(first(x.p))}, level ${lvl({steps:x.steps})}</small></span></li>`).join('')}</ul></section>
+    ${tips ? `<section class="panel"><div class="ph"><div><h3>Your tips</h3><p class="muted">Private to you, your coach and the founders</p></div>${ic('lock')}</div><ul class="tips2"><li><span class="ti">${ic('star')}</span><span><small>Strength</small>${esc(tips.strength)}</span></li><li><span class="ti">${ic('target')}</span><span><small>Work on next</small>${esc(tips.focus)}</span></li><li><span class="ti">${ic('stretch')}</span><span><small>Trend</small>${esc(tips.trend)}</span></li></ul></section>` : ''}</div>`;
+  if(tab === 'auto') body = `<section class="panel narrow0"><div class="ph"><div><h3>Automation path</h3><p class="muted">${STAGES.join(', ')}. Each step frees people for bigger work.</p></div></div>
+    ${S.brain.auto.map((a, i) => `<div class="au"><div class="au-h"><b>${esc(a.task)}</b><span class="tag ${a.stage === 4 ? 'pine' : ''}">${STAGES[a.stage]}</span></div><div class="au-bar" aria-hidden="true">${STAGES.map((st, k) => `<i class="${k <= a.stage ? 'on' : ''}" title="${st}"></i>`).join('')}</div><div class="au-f"><p>${av(a.owner, 'xs')}<span>${esc(a.note)}</span></p>${a.stage < 4 ? `<button class="btn ghost sm" data-act="auto-next" data-i="${i}">Move to ${STAGES[a.stage + 1]}</button>` : ''}</div></div>`).join('')}</section>`;
+  if(tab === 'gaps') body = `<section class="panel narrow0"><div class="ph"><div><h3>Gaps to fill</h3><p class="muted">Know-how only one person has, and questions nobody has answered</p></div></div>
+    ${S.brain.auto.filter(a => a.stage === 0).map(a => `<div class="gap">${ic('alert')}<span><b>Only ${esc(first(a.owner))} knows: ${esc(a.task.toLowerCase())}</b><small>If ${esc(first(a.owner))} is away, nobody can do it. A playbook fixes that.</small></span></div>`).join('')}
+    <p class="flabel" style="margin:18px 0 4px">Open questions</p>
+    ${S.brain.questions.length ? `<ul class="oq">${S.brain.questions.map(q => `<li><span>${esc(q.text)}<small>Asked by ${esc(first(q.by))}, ${esc(q.date)}</small></span><button class="btn ghost sm" data-act="answer-q" data-id="${q.id}">Answer</button></li>`).join('')}</ul>` : `<div class="empty" style="padding:12px 0"><b>No open questions</b>Every question so far has an answer.</div>`}</section>`;
+  return `<div class="phead"><div>${split('Brain', 'Knowledge')}<p class="psub">Everything ${esc(CO())} has saved, one section at a time. A coach, never a judge.</p></div><button class="btn" data-act="share">${ic('plus')}Share what you learned</button></div>
+  <div class="seg ktabs" role="tablist" aria-label="Knowledge sections">${Object.entries(T).map(([k, [lab, n]]) => `<button role="tab" aria-pressed="${tab === k}" aria-selected="${tab === k}" data-act="ktab" data-id="${k}">${lab}<span class="n">${n}</span></button>`).join('')}</div>
+  <div class="kbody">${body}</div>`;
+}
+function brainContext(v, pm){
+  const p = P(v), L = [];
+  L.push(`# ${CO()}: company context for ${p.name}`, `${p.role}. Coach: ${p.lead ? P(p.lead).name : 'none (founder)'}. Exported from OnTrack on ${today()}.`, '');
+  L.push('## How we work', '- Every task is a lane with one runner who does it and one coach who approves it.', '- A lane starts once its "Done means" card is written. Check work against it before review.', '- Feedback is "What went well" and "Even better if". Points go to the team, never for speed.', '');
+  if(pm.lanes){ L.push('## My lanes'); deadlines(v).forEach(l => { L.push(`- ${l.title} (${STATUS[l.status]}, due ${fmtD(l.due)}). ${l.runner === v ? `Coach: ${P(l.coach).name}` : `I coach ${P(l.runner).name}`}.`); if(l.doneMeans.length) L.push(`  Done means: ${l.doneMeans.join('; ')}.`); }); L.push(''); }
+  if(pm.knowledge){ L.push('## Team knowledge'); brainAll().forEach(e => { L.push(`### ${e.title} (${BTYPE[e.type].label.toLowerCase()}, by ${P(e.by).name})`); if(e.type === 'draft') L.push(`First draft: ${e.draft}`, `Final: ${e.final}`); L.push(e.body, ''); }); L.push('## Who knows what'); experts().slice(0, 8).forEach(([sk, x]) => L.push(`- ${sk}: ${P(x.p).name}`)); L.push(''); }
+  if(pm.tips && BRAIN_TIPS[v]){ const t = BRAIN_TIPS[v]; L.push('## My private tips', `- Strength: ${t.strength}`, `- Work on next: ${t.focus}`, `- Trend: ${t.trend}`, ''); }
+  if(pm.pulse) L.push('## Team pulse (averages only)', `- Clarity ${S.pulse.clarity.at(-1)} of 5 and feeling ${S.pulse.feel.at(-1)} of 5 this week.`, '');
+  L.push('## Instructions for the assistant', `- Help ${first(v)} with their lanes, following our playbooks and Done means.`, '- If something is not in this context, say so instead of guessing.', '- Never judge or rank teammates.');
+  return L.join('\n');
+}
+const AI = {
+  claude:{name:'Claude', steps:['In Claude, open Settings and go to Connectors.','Choose “Add custom connector” and paste the OnTrack address below.','Sign in with your OnTrack account and allow access.','Ask Claude: “What should I work on today?”']},
+  chatgpt:{name:'ChatGPT', steps:['In ChatGPT, open Settings and go to Apps and Connectors.','Turn on developer mode and add a connector with the OnTrack address below.','Sign in with your OnTrack account and allow access.','Ask: “Help me finish my lane using our playbooks.”']},
+  other:{name:'Another AI', steps:['Open your assistant’s connector or MCP settings.','Add a remote MCP server with the OnTrack address below.','Sign in with your OnTrack account and allow access.','Ask it about your lanes or the team’s playbooks.']}
+};
+const aiPerm = v => { S.aiPerm = S.aiPerm || {}; return S.aiPerm[v] = S.aiPerm[v] || {knowledge:true, lanes:true, tips:false, pulse:false}; };
+function connectView(){
+  const v = S.viewer, con = (S.ai || {})[v], tool = U.aiTool, pm = aiPerm(v);
+  const slug = CO().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const url = `https://ontrack.app/mcp/${slug}`;
+  const perms = [['knowledge','Team knowledge','Playbooks, lessons, examples and who knows what'],['lanes','Your lanes and deadlines','What you run or coach, with Done means'],['tips','Your private tips','Only you can turn this on'],['pulse','Team pulse averages','Never individual answers']];
+  return `<div class="phead"><div>${split('Connect', 'Your AI')}<p class="psub">Plug your own assistant into ${esc(CO())}’s Brain. It then knows how the team works and can help with your lanes like a colleague would.</p></div></div>
+  <div class="narrow">
+    ${con ? `<div class="con-ok">${ic('check')}<span><b>Connected to ${AI[con.tool].name}</b>Since ${esc(con.date)}. It can see: ${perms.filter(([k]) => pm[k]).map(([, l]) => l.toLowerCase()).join(', ')}.</span><button class="btn ghost sm" data-act="ai-off">Disconnect</button></div>` : ''}
+    <section class="panel step-p"><h3><span class="sn2">1</span>Pick your assistant</h3>
+      <div class="ai-pick">${Object.entries(AI).map(([k, a]) => `<button aria-pressed="${tool === k}" data-act="ai-tool" data-id="${k}"><b>${a.name}</b><small>${k === 'other' ? 'Any assistant that supports MCP' : 'Through a custom connector'}</small></button>`).join('')}</div>
+    </section>
+    <section class="panel step-p"><h3><span class="sn2">2</span>Choose what it can see</h3>
+      <ul class="perm">${perms.map(([k, l, d]) => `<li><span><b>${l}</b><small>${d}</small></span><button class="lens-tg dark sw-only" data-act="perm" data-id="${k}" aria-pressed="${pm[k]}" aria-label="${l}"><span class="sw"></span></button></li>`).join('')}
+      <li class="never">${ic('lock')}<span><b>Never shared</b><small>Other people’s skill ratings, tips and pulse answers</small></span></li></ul>
+    </section>
+    <section class="panel step-p"><h3><span class="sn2">3</span>Connect ${AI[tool].name}</h3>
+      <ol class="ai-steps">${AI[tool].steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+      <div class="url-row"><code>${url}</code><button class="btn ghost sm" data-act="copy-url" data-v="${url}">${ic('copy')}Copy</button></div>
+      <p class="hint">Prototype: this address shows how the connector would work once OnTrack’s server is live. Until then, use the copy option below. It works today.</p>
+      ${con ? '' : `<button class="btn" data-act="ai-on" style="margin-top:14px">I’ve added it</button>`}
+    </section>
+    <section class="panel step-p"><h3><span class="sn2">4</span>Or paste your context, works today</h3>
+      <p class="muted" style="margin-bottom:12px">Copy this into a Claude project, a custom GPT or any chat. It holds exactly what you allowed in step 2.</p>
+      <pre class="ctx" id="ctx">${esc(brainContext(v, pm))}</pre>
+      <div class="phead-act" style="margin-top:12px"><button class="btn" data-act="copy-ctx">${ic('copy')}Copy context</button>${window.self === window.top ? `<button class="btn ghost" data-act="dl-ctx">Download .md</button>` : ''}</div>
+    </section>
+    <div class="lensrow">${lens('ADKAR: knowledge from day one')}${lens('Psychological safety: you decide what it sees')}</div>
+  </div>`;
+}
+const BRAND0 = {dark:'#1E1E1E', accent:'#B84700', light:'#EBEBEB', company:'Vėjas Studio'};
+const PRESETS = {'OnTrack':{dark:'#1E1E1E', accent:'#B84700', light:'#EBEBEB'}, 'Forest':{dark:'#173328', accent:'#2E8B57', light:'#EDF2EE'}, 'Ocean':{dark:'#14213D', accent:'#2563C9', light:'#EEF2F7'}, 'Berry':{dark:'#2A1B2E', accent:'#B0306A', light:'#F4EEF2'}};
+const hx = h => { h = (h || '#000').replace('#', ''); if(h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+const toHex = (r, g, b) => '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+const mix = (a, b, t) => { const A = hx(a), B = hx(b); return toHex(...A.map((v, i) => v + (B[i] - v) * t)); };
+const lum = h => { const [r, g, b] = hx(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+function applyBrand(b){
+  b = {...BRAND0, ...(b || {})};
+  let light = b.light; if(lum(light) > .93) light = mix(light, b.dark, .07);
+  let track = b.accent; for(let i = 0; i < 12 && lum(track) > .17; i++) track = mix(track, '#000', .08);
+  const set = {'--pine':b.dark, '--ink':b.dark, '--pine-2':mix(b.dark, '#fff', .1), '--pine-3':mix(b.dark, '#fff', .22), '--amber':b.accent, '--amber-d':mix(b.accent, '#000', .14), '--amber-2':mix(b.accent, '#fff', .86), '--amber-ink':mix(b.accent, '#000', .42), '--on-accent':lum(b.accent) > .35 ? b.dark : '#fff', '--mist':light, '--mist-2':mix(light, '#000', .045), '--line':mix(light, '#000', .1), '--track':track, '--track-d':mix(track, '#000', .08)};
+  Object.entries(set).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', b.dark);
+}
+function brandView(){
+  const d = U.brandDraft || {...BRAND0, ...(S.brand || {})};
+  const roles = [['dark','Dark','Sidebar, hero, buttons and text'],['accent','Accent','Track, highlights and key buttons'],['light','Background','The page behind the cards']];
+  return `<div class="phead"><div>${split('Brand', 'Make it yours')}<p class="psub">Upload your brand book and OnTrack takes on your colours. Only the look changes. Everything else stays the same.</p></div></div>
+  <div class="narrow">
+    <section class="panel step-p"><h3><span class="sn2">1</span>Upload your brand book</h3>
+      <label class="drop" for="brand-file" id="brand-drop">${ic('upload')}<b>Drop a PDF or image here, or choose a file</b><small>A brand book PDF, your logo, or a page of your brand board</small></label>
+      <input type="file" id="brand-file" accept="image/*,application/pdf,.pdf" data-chg="brand-file" class="sr">
+      <div id="brand-status">${d.file ? `<p class="hint ok">Read ${esc(d.file)}. Tap a colour to use it for the role you picked in step 2.</p>` : ''}</div>
+      ${d.swatches ? `<div class="sw-row">${d.swatches.map(h => `<button class="swt" style="--c:${h}" data-act="swatch" data-v="${h}" aria-label="Use ${h}"><span>${h}</span></button>`).join('')}</div>` : ''}
+    </section>
+    <section class="panel step-p"><h3><span class="sn2">2</span>Check the colours</h3>
+      <ul class="roles">${roles.map(([k, l, ds]) => `<li class="${U.brandRole === k ? 'on' : ''}"><button class="role-b" data-act="brand-role" data-id="${k}" aria-pressed="${U.brandRole === k}"><span class="chip" style="background:${d[k]}"></span><span><b>${l}</b><small>${ds}</small></span></button><input type="color" value="${d[k]}" data-in="brand-color" data-k="${k}" aria-label="${l} colour"><code>${d[k]}</code></li>`).join('')}</ul>
+      <div class="field" style="margin-top:16px"><label for="brand-co">Company name</label><input class="inp" id="brand-co" data-in="brand-co" value="${esc(d.company || CO())}"></div>
+      <p class="flabel" style="margin-bottom:8px">Or start from a preset</p>
+      <div class="chipsel">${Object.keys(PRESETS).map(k => `<button type="button" class="txt" data-act="preset" data-id="${k}"><span class="chip" style="background:${PRESETS[k].accent}"></span>${k}</button>`).join('')}</div>
+    </section>
+    <section class="panel step-p"><h3><span class="sn2">3</span>Preview and apply</h3>
+      <div id="bp">${brandPreview(d)}</div>
+      <div class="phead-act" style="margin-top:16px"><button class="btn amber" data-act="brand-apply">Apply to OnTrack</button><button class="btn ghost" data-act="brand-reset">Back to OnTrack colours</button></div>
+    </section>
+  </div>`;
+}
+function brandPreview(d){
+  let tr = d.accent; for(let i = 0; i < 12 && lum(tr) > .17; i++) tr = mix(tr, '#000', .08);
+  return `<div class="bp" style="--d:${d.dark};--a:${d.accent};--l:${lum(d.light) > .93 ? mix(d.light, d.dark, .07) : d.light};--t:${tr}">
+    <div class="bp-side"><span class="bp-logo">On | track</span><i></i><i class="on"></i><i></i><i></i></div>
+    <div class="bp-main"><small>${esc(d.company || CO())}</small><div class="bp-hero"><b>Spring launch</b><div class="bp-track"><span><em></em></span><span><em style="left:60%"></em></span><span><em style="left:85%"></em></span></div></div>
+    <div class="bp-row"><span class="bp-btn">New lane</span><span class="bp-card"></span><span class="bp-card"></span></div></div></div>`;
+}
+async function loadPdfJs(){
+  if(window.pdfjsLib) return;
+  await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+async function fileToCanvases(f){
+  if(f.type === 'application/pdf' || /\.pdf$/i.test(f.name)){
+    await loadPdfJs();
+    const pdf = await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise, out = [];
+    for(let i = 1; i <= Math.min(4, pdf.numPages); i++){
+      const pg = await pdf.getPage(i), vp0 = pg.getViewport({scale:1}), vp = pg.getViewport({scale:400 / vp0.width});
+      const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+      await pg.render({canvasContext:c.getContext('2d'), viewport:vp}).promise; out.push(c);
+    }
+    return out;
+  }
+  const url = URL.createObjectURL(f), img = new Image();
+  await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+  const c = document.createElement('canvas'), w = 400; c.width = w; c.height = Math.max(1, Math.round(w * img.height / img.width));
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); return [c];
+}
+function paletteFrom(cs){
+  const cnt = {};
+  cs.forEach(c => { const x = document.createElement('canvas'), w = 90, h = Math.max(1, Math.round(90 * c.height / c.width)); x.width = w; x.height = h; const g = x.getContext('2d'); g.drawImage(c, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data;
+    for(let i = 0; i < d.length; i += 4){ if(d[i + 3] < 200) continue; const k = [d[i], d[i + 1], d[i + 2]].map(v => Math.min(255, Math.round(v / 20) * 20)).join(','); cnt[k] = (cnt[k] || 0) + 1; } });
+  const arr = Object.entries(cnt).map(([k, n]) => { const [r, g, b] = k.split(',').map(Number), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 510, sat = mx === mn ? 0 : (mx - mn) / (255 - Math.abs(mx + mn - 255)); return {hex:toHex(r, g, b), n, l, sat}; }).sort((a, b) => b.n - a.n);
+  const dark = arr.find(c => c.l < .2)?.hex || BRAND0.dark;
+  const far = h => { const A = hx(h), B = hx(dark); return Math.abs(A[0] - B[0]) + Math.abs(A[1] - B[1]) + Math.abs(A[2] - B[2]) > 90; };
+  const accent = arr.filter(c => c.sat > .35 && c.l > .22 && c.l < .78 && far(c.hex)).sort((a, b) => b.n * b.sat - a.n * a.sat)[0]?.hex || BRAND0.accent;
+  const light = arr.find(c => c.l > .86 && c.sat < .3)?.hex || BRAND0.light;
+  const sw = []; arr.forEach(c => { if(sw.length < 8 && !sw.some(h => { const A = hx(h), B = hx(c.hex); return Math.abs(A[0] - B[0]) + Math.abs(A[1] - B[1]) + Math.abs(A[2] - B[2]) < 70; })) sw.push(c.hex); });
+  return {dark, accent, light, swatches:sw};
+}
+async function handleBrandFile(f){
+  if(!f) return;
+  const st = $('#brand-status'); if(st) st.innerHTML = '<p class="hint">Reading your brand book…</p>';
+  try{
+    const pal = paletteFrom(await fileToCanvases(f));
+    U.brandDraft = {...(U.brandDraft || {...BRAND0, ...(S.brand || {})}), dark:pal.dark, accent:pal.accent, light:pal.light, swatches:pal.swatches, file:f.name};
+    render(); toast(`Found ${pal.swatches.length} colours in ${f.name}. Check them, then apply.`);
+  }catch(e){ if(st) st.innerHTML = '<p class="err">Couldn’t read that file. Try a PNG or JPG export of your brand board.</p>'; }
 }
 
 /* ===========================================================
    Pages
    =========================================================== */
 const PAGES = {
+  home:{label:'Dashboard', icon:'home', view:homeView},
+  pulse:{label:'Pulse', icon:'company', view:pulseView},
+  journey:{label:'Journey', icon:'company', view:journeyView},
+  ask:{label:'Ask the Brain', icon:'brain', view:askView},
+  knowledge:{label:'Knowledge', icon:'book', view:knowledgeView},
+  connect:{label:'Connect your AI', icon:'plug', view:connectView},
+  brand:{label:'Brand settings', icon:'brush', view:brandView},
   race:{label:'Race', icon:'race', view:raceView},
   lanes:{label:'Lanes', icon:'lanes', view:lanesView},
   growth:{label:'Growth', icon:'growth', view:growthView},
@@ -1319,8 +1711,13 @@ const PAGES = {
   company:{label:'Company', icon:'company', view:companyView},
   inbox:{label:'Inbox', icon:'inbox', view:inboxView}
 };
-const NAV = ['race','lanes','growth','brain','team'];
-const TABS = NAV;
+const GROUPS = [
+  {id:'home', label:'Home', icon:'home', pages:['home']},
+  {id:'work', label:'Work', icon:'work', pages:['race','lanes','sprint']},
+  {id:'people', label:'People', icon:'team', pages:['team','growth','pulse','journey']},
+  {id:'brain', label:'Brain', icon:'brain', pages:['ask','knowledge','connect']}
+];
+const groupOf = pg => GROUPS.find(g => g.pages.includes(pg)) || {id:'settings', pages:[pg]};
 
 /* ---------- Race ---------- */
 function raceView(){
@@ -1334,7 +1731,6 @@ function raceView(){
       <div class="seg" role="group" aria-label="Choose a race">${S.races.map(x => `<button aria-pressed="${x.id === r.id}" data-act="race" data-id="${x.id}">${esc(x.name)}</button>`).join('')}</div>
     </div>
   </div>
-  ${welcomeCard()}
   <section class="hero" aria-label="Team race">
     <div class="hero-top">
       <div>
@@ -1355,17 +1751,13 @@ function raceView(){
       <button class="btn amber sm" data-act="new-lane">${ic('plus')}New lane</button>
     </div>
   </section>
-  <div class="cols">
-    <section class="panel">
-      <div class="ph">
-        <div><h3>Key results</h3><p class="muted">Checkpoints on the way to the finish line</p></div>
-        <button class="btn ghost sm" data-act="add-kr">${ic('plus')}Add key result</button>
-      </div>
-      ${r.krs.map(krRow).join('')}
-    </section>
-    ${todoPanel()}
-  </div>
-  ${sprintPanel()}`;
+  <section class="panel" style="margin-top:20px">
+    <div class="ph">
+      <div><h3>Key results</h3><p class="muted">Checkpoints on the way to the finish line</p></div>
+      <button class="btn ghost sm" data-act="add-kr">${ic('plus')}Add key result</button>
+    </div>
+    ${r.krs.map(krRow).join('')}
+  </section>`;
 }
 function welcomeCard(){
   if(S.welcomed) return '';
@@ -1468,7 +1860,7 @@ function lanesView(){
 function laneItem(l){
   const r = raceOf(l.race);
   return `<button class="li" data-act="open-lane" data-id="${l.id}">
-    <span class="li-main"><span class="li-t">${esc(l.title)}</span><span class="li-s">${esc(r?.name)}${l.stretch ? '<span class="tag amber">Stretch</span>' : ''}${l.skill ? `<span>Builds ${esc(l.skill)}</span>` : ''}</span></span>
+    <span class="li-main"><span class="li-t">${esc(l.title)}</span><span class="li-s">${esc(r?.name)}${l.stretch ? '<span class="tag amber">Stretch</span>' : ''}${l.skill ? `<span>Builds ${esc(l.skill)}</span>` : ''}${l.status !== 'approved' && l.due ? `<span>Due ${fmtD(l.due)}</span>` : ''}</span></span>
     <span class="li-who">${av(l.runner, 'sm')}<span>${esc(first(l.runner))}<small>Coach: ${esc(first(l.coach))}</small></span></span>
     <span class="dots" aria-hidden="true">${l.checkpoints.map(c => `<i class="${c.done ? 'on' : ''} ${c.fb ? 'fb' : ''}"></i>`).join('')}</span>
     ${pill(l.status)}
@@ -1487,7 +1879,7 @@ function laneDrawer(l){
   const exCount = S.lanes.filter(x => x.example && x.skill === l.skill && x.id !== l.id).length;
   let h = `<div class="dh-top">${pill(l.status)}${l.stretch ? '<span class="tag amber">Stretch lane</span>' : ''}<button class="x" data-act="close" aria-label="Close">${ic('x')}</button></div>
     <h2 class="dt" id="dlg-title">${esc(l.title)}</h2>
-    <p class="ds">${esc(r?.name)}${k ? `. Moves the checkpoint “${esc(k.text)}”` : ''}</p>
+    <p class="ds">${l.due && l.status !== 'approved' ? `<b>Due ${fmtD(l.due)}</b> (${relDay(l.due)}). ` : ''}${esc(r?.name)}${k ? `. Moves the checkpoint “${esc(k.text)}”` : ''}</p>
     <div class="people">
       <div class="pp">${av(l.runner)}<div><small>Runner, owns the work</small><b>${esc(P(l.runner).name)}</b></div></div>
       <div class="pp">${av(l.coach)}<div><small>Coach, approves it</small><b>${esc(P(l.coach).name)}</b></div></div>
@@ -1701,12 +2093,11 @@ function finishView(){
 function teamView(){
   return `
   <div class="phead">
-    <div>${split('Team', 'Vėjas Studio')}
-      <p class="psub">6 of the 24 people, how the team feels, and where Vėjas Studio is in its change from 5 people to 24.</p>
+    <div>${split('Team', CO())}
+      <p class="psub">Who does what, their goals this month and who coaches them. Open a card for more.</p>
       <div class="lensrow">${lens('Fayol: unity of command')}${lens('Situational leadership')}</div>
     </div>
   </div>
-  <div class="sec first"><div><h2>Role cards</h2><p>Who does what, their goals this month and who coaches them. Open a card for more.</p></div></div>
   <div class="roster">${S.people.map(p => `<button class="rc" data-act="open-person" data-id="${p.id}">
     <div class="bib">${av(p.id, 'md')}<div><b>${esc(p.name)}</b><small>${esc(p.role)}, ${p.age}</small></div><span class="bib-n" aria-label="Runner number ${p.no}">${String(p.no).padStart(2, '0')}</span></div>
     <div class="rc-b">
@@ -1715,7 +2106,7 @@ function teamView(){
       <div class="rc-s">${p.skills.slice(0, 3).map(s => `<span class="tag">${esc(s.name)}, level ${lvl(s)}</span>`).join('')}</div>
     </div>
   </button>`).join('')}</div>
-  ${companyBody()}`;
+`;
 }
 function styleOf(r){ return r.skill < 50 ? (r.conf >= 50 ? 'Directing' : 'Coaching') : (r.conf >= 50 ? 'Delegating' : 'Supporting'); }
 function personDrawer(p){
@@ -1760,7 +2151,6 @@ function companyBody(){
   const path = sizes.map(([, n], i) => `${i ? 'L' : 'M'}${px(i)},${py(n)}`).join(' ');
   const chart = (vals, label) => `<div><p class="muted" style="font-weight:500;color:var(--ink)">${label}</p><div class="minichart">${vals.map((v, i) => `<div class="mc ${i === vals.length - 1 ? 'now' : ''}"><b>${v.toFixed(1)}</b><i style="height:${v / 5 * 100}%"></i><small>${pu.weeks[i]}</small></div>`).join('')}</div></div>`;
   return `
-  <div class="sec"><div><h2>How the team feels</h2><p>A ten-second anonymous check-in each week</p></div></div>
   <div class="cols even" style="margin-top:0">
     <section class="panel">
       <div class="ph"><div><h3>Your weekly check-in</h3><p class="muted">Week 49. Takes ten seconds and is fully anonymous.</p></div>${lens('Hawthorne: people do better when they feel heard')}</div>
@@ -1776,7 +2166,7 @@ function companyBody(){
       <p class="insight">Clarity is up ${(pu.clarity.at(-1) - pu.clarity[0]).toFixed(1)} points since week 44, when lanes and Done means cards started.</p>
     </section>
   </div>
-  <div class="sec"><div><h2>Change journey</h2><p>Where Vėjas Studio is in the change from founders doing everything to the team running it</p></div></div>
+<!--J-->
   <section class="panel">
     <div class="ph"><div></div><div class="lensrow" style="margin:0">${lens('ADKAR')}${lens('Lewin: unfreeze, change, refreeze')}${lens('Kotter')}</div></div>
     <div class="lewin" aria-hidden="true"><div class="done">Unfreeze</div><div class="on">Change</div><div>Refreeze</div></div>
@@ -1834,6 +2224,7 @@ function laneForm(pre){
       <div class="field"><label for="f-ask">Ask questions in</label><select class="inp" id="f-ask">${['Slack thread','Email','Weekly 1:1','Notion comments'].map(x => opt(x, 'Slack thread')).join('')}</select></div>
       <div class="field"><label for="f-files">Files go to</label><select class="inp" id="f-files">${['Notion','Google Drive','Figma','Dropbox'].map(x => opt(x, 'Notion')).join('')}</select></div>
     </div>
+    <div class="field"><label for="f-due">Due date</label><input class="inp" type="date" id="f-due" value="2026-12-14"></div>
     <details class="more-opts" ${pre.stretch ? 'open' : ''}>
       <summary>More options <span>race, key result, checkpoints, skill, stretch lane</span></summary>
       <div class="g2">
@@ -1925,6 +2316,8 @@ function thankForm(){
 }
 function moreSheet(){
   return `<div class="mh"><h2 id="dlg-title">You</h2><button class="x" data-act="close" aria-label="Close">${ic('x')}</button></div>
+    <button class="lens-tg dark" data-act="go" data-id="brand">${ic('brush')}Brand settings</button>
+    <div class="more-sep"></div>
     <p class="more-k">See the app as</p>
     <div class="more-list">${S.people.map(p => `<button data-act="viewer" data-id="${p.id}" ${p.id === S.viewer ? 'style="background:var(--pine-l)"' : ''}>${av(p.id, 'sm')}<span>${esc(p.name)}<small style="display:block;color:var(--moss);font-size:12.5px">${esc(p.role)}</small></span></button>`).join('')}</div>
     <div class="more-sep"></div>
@@ -1938,8 +2331,14 @@ function moreSheet(){
 function renderChrome(){
   const v = S.viewer, n = inboxFor(v).length, canCramp = activeLanes(v).length > 0;
   document.body.classList.toggle('nolens', !S.lens);
-  $('#nav').innerHTML = NAV.map(k => `<button data-act="go" data-id="${k}" ${U.page === k ? 'aria-current="page"' : ''} title="${PAGES[k].label}">${ic(PAGES[k].icon)}<span class="nl">${PAGES[k].label}</span>${k === 'race' && n ? `<span class="badge">${n}</span>` : ''}</button>`).join('');
+  const nb = (k, lab, icon) => `<button data-act="go" data-id="${k}" ${U.page === k ? 'aria-current="page"' : ''} title="${lab}">${icon ? ic(icon) : ''}<span class="nl">${lab}</span>${k === 'home' && n ? `<span class="badge">${n}</span>` : ''}</button>`;
+  $('#nav').innerHTML = GROUPS.map(g => {
+    if(g.pages.length === 1) return nb(g.pages[0], g.label, g.icon);
+    const here = g.pages.includes(U.page), open = U.open[g.id] ?? here;
+    return `<div class="ng ${open ? 'open' : ''} ${here ? 'here' : ''}"><button class="ng-h" data-act="ng" data-id="${g.id}" aria-expanded="${open}">${ic(g.icon)}<span class="nl">${g.label}</span>${ic('chev', 'ng-c')}</button><div class="ng-b">${g.pages.map(k => nb(k, PAGES[k].label)).join('')}</div></div>`;
+  }).join('');
   $('#sidefoot').innerHTML = `
+    <button class="lens-tg ${U.page === 'brand' ? 'cur' : ''}" data-act="go" data-id="brand">${ic('brush')}<span class="nl">Brand settings</span></button>
     ${canCramp ? `<button class="side-cramp" data-act="cramp" title="Cramp: I’m stuck">${ic('cramp')}<span class="nl">Cramp: I’m stuck</span></button>` : ''}
     <button class="lens-tg" data-act="lens" aria-pressed="${S.lens}" title="Theory lens">${ic('lens')}<span class="nl">Theory lens</span><span class="sw"></span></button>
     <div class="who">
@@ -1947,7 +2346,7 @@ function renderChrome(){
       <button class="who-btn" data-act="who-menu" aria-expanded="${U.menu}" aria-haspopup="menu" title="Switch person">${av(v)}<span class="nl"><small>Viewing as</small><b>${esc(P(v).name)}</b></span>${ic('chev')}</button>
     </div>
     <button class="reset" data-act="reset" title="Reset demo data">${ic('reset')}<span>Reset demo data</span></button>`;
-  $('#tabbar').innerHTML = TABS.map(k => `<button data-act="go" data-id="${k}" ${U.page === k ? 'aria-current="page"' : ''}>${ic(PAGES[k].icon)}${PAGES[k].label}${k === 'race' && n ? `<span class="badge">${n}</span>` : ''}</button>`).join('');
+  $('#tabbar').innerHTML = GROUPS.map(g => `<button data-act="go" data-id="${U.last[g.id] || g.pages[0]}" ${g.pages.includes(U.page) ? 'aria-current="page"' : ''}>${ic(g.icon)}${g.label}${g.id === 'home' && n ? `<span class="badge">${n}</span>` : ''}</button>`).join('');
   $('#mt-av').innerHTML = av(v);
   const fab = $('#fab');
   fab.hidden = !(canCramp && ['race','lanes','growth'].includes(U.page));
@@ -1955,7 +2354,8 @@ function renderChrome(){
 }
 function render(){
   renderChrome();
-  $('#main').innerHTML = PAGES[U.page].view();
+  $('#main').innerHTML = subnav() + PAGES[U.page].view();
+  $('#main').classList.toggle('is-chat', U.page === 'ask');
   if(U.page === 'race') animateTokens();
   renderLayer();
 }
@@ -2041,7 +2441,8 @@ function confetti(){
 const picked = g => $(`[data-group="${g}"] [aria-pressed=true]`)?.dataset.v;
 const showErr = (id, msg) => { const e = $('#' + id); if(e){ e.textContent = msg; e.hidden = false; } };
 const A = {
-  go(t){ U.page = t.dataset.id; U.layer = null; U.menu = false; if(U.page === 'race') U.firstTrack = true; render(); scrollTo(0, 0); $('#main').focus({preventScroll:true}); },
+  ng(t){ const g = t.dataset.id, here = groupOf(U.page).id === g; U.open[g] = !(U.open[g] ?? here); renderChrome(); },
+  go(t){ U.page = t.dataset.id; U.last[groupOf(U.page).id] = U.page; U.open[groupOf(U.page).id] = true; U.layer = null; U.menu = false; if(U.page === 'race') U.firstTrack = true; render(); scrollTo(0, 0); $('#main').focus({preventScroll:true}); },
   race(t){ U.race = t.dataset.id; U.firstTrack = true; render(); },
   filter(t){ U.laneFilter = t.dataset.id; render(); },
   'open-lane'(t){ if(!lane(t.dataset.id)) return; openLayer({type:'lane', id:t.dataset.id}); },
@@ -2057,6 +2458,21 @@ const A = {
   finish(){ openLayer({type:'finish'}); confetti(); },
   more(){ openLayer({type:'more'}); },
   welcomed(){ S.welcomed = true; save(); render(); },
+  day(t){ U.day = t.dataset.id; render(); },
+  ktab(t){ U.ktab = t.dataset.id; render(); },
+  'new-chat'(){ U.brain.chat = []; render(); },
+  'ai-tool'(t){ U.aiTool = t.dataset.id; render(); },
+  perm(t){ const pm = aiPerm(S.viewer); pm[t.dataset.id] = !pm[t.dataset.id]; save(); render(); },
+  'ai-on'(){ S.ai = S.ai || {}; S.ai[S.viewer] = {tool:U.aiTool, date:today()}; save(); render(); toast(`Connected to ${AI[U.aiTool].name}. Try asking it what to work on today.`); },
+  'ai-off'(){ delete S.ai[S.viewer]; save(); render(); toast('Disconnected. Your assistant no longer sees OnTrack.'); },
+  'copy-url'(t){ navigator.clipboard?.writeText(t.dataset.v).then(() => toast('Address copied.'), () => toast('Select the address and copy it.')); },
+  'copy-ctx'(){ navigator.clipboard?.writeText($('#ctx').textContent).then(() => toast('Context copied. Paste it into your AI.'), () => { const r = document.createRange(); r.selectNodeContents($('#ctx')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Selected. Press Ctrl+C or Cmd+C to copy.'); }); },
+  'dl-ctx'(){ try{ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('#ctx').textContent], {type:'text/markdown'})); a.download = 'ontrack-context.md'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ toast('Download isn’t allowed here. Use Copy context instead.'); } },
+  'brand-role'(t){ U.brandRole = t.dataset.id; render(); },
+  swatch(t){ U.brandDraft = {...(U.brandDraft || {...BRAND0, ...(S.brand || {})}), [U.brandRole]:t.dataset.v}; render(); },
+  preset(t){ U.brandDraft = {...(U.brandDraft || {...BRAND0, ...(S.brand || {})}), ...PRESETS[t.dataset.id]}; render(); },
+  'brand-apply'(){ const d = U.brandDraft || {...BRAND0, ...(S.brand || {})}; S.brand = {dark:d.dark, accent:d.accent, light:d.light, company:d.company || CO()}; save(); applyBrand(S.brand); render(); toast(`OnTrack now wears ${S.brand.company}’s colours.`); },
+  'brand-reset'(){ S.brand = null; U.brandDraft = null; save(); applyBrand(null); render(); toast('Back to the OnTrack colours.'); },
   'brain-ask'(){ askBrain($('#brain-input')?.value); },
   'brain-chip'(t){ askBrain(t.dataset.q); },
   'brain-filter'(t){ U.brain.filter = t.dataset.id; $$('[data-act=brain-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); $('#brain-list').innerHTML = libList(); },
@@ -2084,7 +2500,7 @@ const A = {
     a.note = a.stage === 4 ? 'Runs on its own now. The time goes to bigger work.' : `Now at ${STAGES[a.stage]}. Next: ${STAGES[a.stage + 1]}.`;
     save(); render(); toast(`${a.task} moved to ${STAGES[a.stage]}. ${first(a.owner)} gets that time back for bigger work.`);
   },
-  'brain-from-lane'(t){ U.brain.q = t.dataset.q; U.brain.filter = 'all'; U.layer = null; U.page = 'brain'; render(); scrollTo(0, 0); },
+  'brain-from-lane'(t){ U.brain.q = t.dataset.q; U.brain.filter = 'all'; U.layer = null; U.page = 'knowledge'; U.ktab = 'library'; render(); scrollTo(0, 0); },
   'who-menu'(){ U.menu = !U.menu; renderChrome(); },
   viewer(t){ S.viewer = t.dataset.id; U.menu = false; U.layer = null; save(); render(); toast(`Now viewing as ${P(S.viewer).name}`); },
   lens(){ S.lens = !S.lens; save(); render(); },
@@ -2143,7 +2559,7 @@ const A = {
     const dm = lines('#f-done'), cps = lines('#f-cps');
     const l = {id:uid(), title, race:$('#f-race').value, kr:$('#f-kr').value, runner, coach:coaches[0], skill:$('#f-skill').value || null, stretch:$('#f-stretch').checked,
       doneMeans:dm, selfCheck:dm.map(() => false), askIn:$('#f-ask').value, filesTo:$('#f-files').value,
-      checkpoints:(cps.length ? cps : ['Draft','Review','Final']).map(label => ({label, done:false})), status:dm.length ? 'running' : 'locked', firstTry:true, reviews:[], example:false};
+      checkpoints:(cps.length ? cps : ['Draft','Review','Final']).map(label => ({label, done:false})), status:dm.length ? 'running' : 'locked', firstTry:true, reviews:[], example:false, due:$('#f-due').value || '2026-12-14'};
     S.lanes.push(l); save(); U.layer = null; U.race = l.race; render();
     toast(dm.length ? `Lane saved. ${first(runner)} can start running.` : 'Lane saved as locked. It starts once Done means is written.');
   },
@@ -2212,6 +2628,7 @@ const A = {
   }
 };
 const C = {
+  'brand-file'(t){ handleBrandFile(t.files[0]); },
   cp(t){ const l = lane(t.dataset.id); l.checkpoints[+t.dataset.i].done = t.checked; if(!t.checked) l.selfCheck = l.doneMeans.map(() => false); save(); render(); },
   self(t){ const l = lane(t.dataset.id); l.selfCheck[+t.dataset.i] = t.checked; save(); render(); },
   'f-validate'(){ validateLaneForm(); },
@@ -2219,6 +2636,8 @@ const C = {
   'c-lane'(t){ $('#c-send').textContent = `Send privately to ${first(lane(t.value).coach)}`; }
 };
 const IN = {
+  'brand-color'(t){ U.brandDraft = {...(U.brandDraft || {...BRAND0, ...(S.brand || {})}), [t.dataset.k]:t.value.toUpperCase()}; t.nextElementSibling.textContent = t.value.toUpperCase(); t.parentElement.querySelector('.chip').style.background = t.value; $('#bp').innerHTML = brandPreview(U.brandDraft); },
+  'brand-co'(t){ U.brandDraft = {...(U.brandDraft || {...BRAND0, ...(S.brand || {})}), company:t.value}; $('#bp').innerHTML = brandPreview(U.brandDraft); },
   'brain-q'(t){ U.brain.q = t.value; $('#brain-list').innerHTML = libList(); },
   'f-validate'(){ validateLaneForm(); },
   'kr-validate'(){ validateKR(); },
@@ -2244,12 +2663,16 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => { const t = e.target.closest('[data-chg]'); if(t && C[t.dataset.chg]) C[t.dataset.chg](t, e); });
 document.addEventListener('input', e => { const t = e.target.closest('[data-in]'); if(t && IN[t.dataset.in]) IN[t.dataset.in](t, e); });
+document.addEventListener('dragover', e => { if(e.target.closest('#brand-drop')){ e.preventDefault(); e.target.closest('#brand-drop').classList.add('over'); } });
+document.addEventListener('dragleave', e => { e.target.closest?.('#brand-drop')?.classList.remove('over'); });
+document.addEventListener('drop', e => { if(e.target.closest('#brand-drop')){ e.preventDefault(); handleBrandFile(e.dataTransfer.files[0]); } });
 document.addEventListener('keydown', e => {
   if(e.key === 'Enter' && e.target.id === 'brain-input'){ e.preventDefault(); askBrain(e.target.value); return; }
   if(e.key === 'Escape'){ if(U.menu){ U.menu = false; renderChrome(); } else if(U.layer) closeLayer(); return; }
   if((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button][data-act]')){ e.preventDefault(); e.target.click(); }
 });
 
+applyBrand(S.brand);
 render();
 </script>
 </body>
