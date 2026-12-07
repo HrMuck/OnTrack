@@ -6,7 +6,7 @@ OnTrack helps a start-up that is growing from 5 to 25 people give its Gen Z team
 
 ## How it works
 
-The whole team runs one race toward each project's objective. Every task is a lane with one runner who owns it and one coach who approves it. Points go to the team and come from approved work, first-try quality, learning and helping a teammate, never from speed.
+The app has four tabs: Race, Lanes, Growth and Team. The whole team runs one race toward each project's objective. Every task is a lane with one runner who owns it and one coach who approves it. Points go to the team and come from approved work, first-try quality, learning and helping a teammate, never from speed.
 
 ## Course models inside the app
 
@@ -17,12 +17,12 @@ The whole team runs one race toward each project's objective. Every task is a la
 | Clear expectations | A lane stays locked until its "Done means" card is written. The runner ticks it as a quality self-check before review. |
 | Situational leadership | Team tab: open a person to see skill and confidence and the matching Directing, Coaching, Supporting or Delegating style. Only the person and their coach see it. |
 | Psychological safety | Cramp button sends a private "I'm stuck" to the coach. "Needs changes" never removes points. |
-| Hawthorne effect | Company tab: anonymous weekly pulse check-in and team results. |
-| Kotter: short-term wins | Sprint tab: team score, quick wins and the Finish sprint podium. |
-| Lewin and ADKAR | Company tab: change journey showing where the company is now. |
+| Hawthorne effect | Team tab: anonymous weekly pulse check-in and team results. |
+| Kotter: short-term wins | Race tab, Sprint panel: team score, thank-yous and the Finish sprint podium. |
+| Lewin and ADKAR | Team tab: change journey showing where the company is now. |
 
-Use **Theory lens** (sidebar, or More on a phone) to show or hide the theory labels, and **Viewing as** to switch between the founder, a team lead and a new hire.
+Use **Theory lens** (sidebar, or your avatar on a phone) to show or hide the theory labels, and switch person to see the app as the founder, a team lead or a new hire.
 
 ## Tech
 
-One self-contained `index.html` file: HTML, CSS and plain JavaScript with the Poppins font. The demo data is fictional and is stored only in the visitor's browser. The repository contains no keys or passwords.
+One self-contained `index.html` file: HTML, CSS and plain JavaScript with the Poppins font. Colours come from the OnTrack brand board in Canva. The demo data is fictional and is stored only in the visitor's browser. The repository contains no keys or passwords.

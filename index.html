@@ -521,6 +521,44 @@ input[type=range]:disabled{opacity:.7}
 .insight{margin-top:16px;font-size:13.5px;color:var(--amber-ink);background:var(--amber-2);border-radius:12px;padding:10px 13px}
 @media (max-width:760px){.jgrid{grid-template-columns:1fr}}
 
+/* ---------- Simple layout additions ---------- */
+.welcome{margin-bottom:20px}
+.wl{counter-reset:w;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:4px 0 12px}
+.wl li{counter-increment:w;background:var(--mist);border-radius:16px;padding:14px 16px 14px 52px;position:relative;font-size:14px;line-height:1.45}
+.wl li::before{content:counter(w);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--amber);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.wl b{display:block;font-weight:600}
+.todo2 .tdo{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.todo2 .tdo:first-child{border-top:0;padding-top:2px}
+.todo2 .dotc{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c)}
+.todo2 .tt{flex:1;min-width:0;font-size:14px;line-height:1.4}
+.todo2 .tt small{display:block;color:var(--moss);font-size:12.5px;margin-top:1px}
+.tda{display:flex;gap:6px;flex:none}
+.upd{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.upd p{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45;margin-top:6px}
+.upd p.muted{margin-top:0}
+.sprint-p{margin-top:20px}
+.sp-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center}
+.sp-num{font-size:56px;font-weight:300;line-height:1}
+.sp-num span{display:block;font-size:13px;color:var(--moss);margin-top:6px}
+.sp-row .stackbar{margin:0 0 12px}
+.more-opts{border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:4px}
+.more-opts summary{cursor:pointer;padding:13px 0;font-weight:600;font-size:14px;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.more-opts summary::-webkit-details-marker{display:none}
+.more-opts summary::before{content:'+';display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--mist);font-weight:600}
+.more-opts[open] summary::before{content:'–'}
+.more-opts summary span{font-weight:400;color:var(--moss);font-size:12.5px}
+.more-opts[open]{padding-bottom:4px}
+@media (max-width:760px){
+  .wl{grid-template-columns:1fr;gap:8px}
+  .wl li{padding:10px 12px 10px 46px;font-size:13.5px}
+  .wl li::before{left:12px;top:10px}
+  .welcome>.muted{display:none}
+  .todo2 .tdo{flex-wrap:wrap}
+  .tda{width:100%;padding-left:21px}
+  .sp-row{grid-template-columns:1fr;gap:14px}
+  .sp-num{font-size:46px}
+}
+
 /* ---------- Inbox ---------- */
 .ib{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
 .ibi{display:flex;gap:14px;padding:18px 22px;border-top:1px solid var(--line);align-items:flex-start}
@@ -650,7 +688,6 @@ input[type=range]:disabled{opacity:.7}
   <header class="mtop">
     <div class="logo sm" aria-label="OnTrack"><span class="on">On</span><span class="rule"></span><span class="tr">track</span></div>
     <div class="mt-act">
-      <button class="mt-btn" data-act="go" data-id="inbox" aria-label="Inbox" id="mt-inbox"></button>
       <button class="mt-av" data-act="more" aria-label="Switch person and settings" id="mt-av"></button>
     </div>
   </header>
@@ -893,9 +930,7 @@ function inboxFor(v){
 }
 function todo(v){
   const t = [];
-  S.cramps.filter(c => c.to === v && !c.done).forEach(c => t.push({id:c.lane, c:'#B8324F', text:`${first(c.from)} has a cramp on “${lane(c.lane)?.title}”`, sub:c.reason}));
   S.lanes.forEach(l => {
-    if(l.status === 'review' && l.coach === v) t.push({id:l.id, c:'#3B679A', text:`Review “${l.title}”`, sub:`${first(l.runner)} sent it for review`});
     if(l.status === 'locked' && (l.runner === v || l.coach === v)) t.push({id:l.id, c:'#8E8E88', text:`Write what done means for “${l.title}”`, sub:'The lane starts once this is written'});
     if(l.status === 'changes' && l.runner === v) t.push({id:l.id, c:'#B84700', text:`Apply ${first(l.coach)}’s feedback on “${l.title}”`, sub:'One new checkpoint from the review'});
     if(l.status === 'running' && l.runner === v){
@@ -923,15 +958,14 @@ const PAGES = {
   company:{label:'Company', icon:'company', view:companyView},
   inbox:{label:'Inbox', icon:'inbox', view:inboxView}
 };
-const NAV = ['race','lanes','growth','sprint','team','company','inbox'];
-const TABS = ['race','lanes','growth','sprint'];
+const NAV = ['race','lanes','growth','team'];
+const TABS = NAV;
 
 /* ---------- Race ---------- */
 function raceView(){
   const r = raceOf(U.race) || S.races[0];
   const lanes = S.lanes.filter(l => l.race === r.id);
   const p = raceP(r);
-  const td = todo(S.viewer);
   return `
   <div class="phead">
     <div>${split('Race', r.name)}</div>
@@ -939,6 +973,7 @@ function raceView(){
       <div class="seg" role="group" aria-label="Choose a race">${S.races.map(x => `<button aria-pressed="${x.id === r.id}" data-act="race" data-id="${x.id}">${esc(x.name)}</button>`).join('')}</div>
     </div>
   </div>
+  ${welcomeCard()}
   <section class="hero" aria-label="Team race">
     <div class="hero-top">
       <div>
@@ -967,13 +1002,62 @@ function raceView(){
       </div>
       ${r.krs.map(krRow).join('')}
     </section>
-    <section class="panel">
-      <div class="ph"><div><h3>Your next steps</h3><p class="muted">For ${esc(first(S.viewer))}, across both races</p></div></div>
-      ${td.length ? `<ul class="todo">${td.slice(0,6).map(x => `<li><button data-act="open-lane" data-id="${x.id}"><span class="dotc" style="--c:${x.c}"></span><span class="tt">${esc(x.text)}<small>${esc(x.sub)}</small></span>${ic('chev')}</button></li>`).join('')}</ul>`
-        : `<div class="empty"><b>You’re all caught up</b>Nothing is waiting on you right now.</div>`}
-      ${activeLanes(S.viewer).length ? `<button class="cramp-cta" data-act="cramp">${ic('cramp')}<span><b>Cramp: I’m stuck</b><small>Tell your coach privately, never in the group chat</small></span></button>` : ''}
-    </section>
-  </div>`;
+    ${todoPanel()}
+  </div>
+  ${sprintPanel()}`;
+}
+function welcomeCard(){
+  if(S.welcomed) return '';
+  return `<section class="panel welcome" aria-label="How OnTrack works">
+    <div class="ph"><h3>How OnTrack works</h3><button class="btn sm" data-act="welcomed">Got it</button></div>
+    <ol class="wl">
+      <li><b>Each goal is a race.</b> The orange track shows how far the whole team has come.</li>
+      <li><b>Each task is a lane.</b> One runner does the work, one coach approves it.</li>
+      <li><b>Tap a lane</b> to tick checkpoints, ask for help or review the work.</li>
+    </ol>
+    <p class="muted">Switch person to see the app as the founder, a team lead or a new hire.</p>
+  </section>`;
+}
+function todoPanel(){
+  const v = S.viewer, items = inboxFor(v), own = todo(v);
+  const notes = S.notes.filter(n => n.to === v).slice(-2).reverse();
+  const row = (c, title, sub, acts) => `<li class="tdo"><span class="dotc" style="--c:${c}"></span><span class="tt">${title}<small>${sub}</small></span><span class="tda">${acts}</span></li>`;
+  const rows = [
+    ...items.map(it => {
+      if(it.kind === 'review') return row('#3B679A', `Review “${esc(it.l.title)}”`, `${esc(first(it.l.runner))} finished the self-check`, `<button class="btn sm" data-act="open-lane" data-id="${it.l.id}">Review</button>`);
+      if(it.kind === 'cramp') return row('#B42A45', `${esc(first(it.c.from))} is stuck on “${esc(lane(it.c.lane)?.title)}”`, `${esc(it.c.reason)}${it.c.note ? `: ${esc(it.c.note)}` : ''}`, `<button class="btn sm" data-act="help-cramp" data-id="${it.c.id}">I’ll help</button>`);
+      return row('#B84700', `${esc(first(it.r.from))} wants a stretch lane in ${esc(it.r.skill)}`, esc(it.r.note || 'A task a bit beyond their level'), `<button class="btn sm" data-act="plan-stretch" data-id="${it.r.id}">Create</button><button class="btn ghost sm" data-act="decline-stretch" data-id="${it.r.id}">Not now</button>`);
+    }),
+    ...own.map(x => row(x.c, esc(x.text), esc(x.sub), `<button class="btn ghost sm" data-act="open-lane" data-id="${x.id}">Open</button>`))
+  ];
+  return `<section class="panel">
+    <div class="ph"><div><h3>To do</h3><p class="muted">Everything that needs ${esc(first(v))}, in one place</p></div></div>
+    ${rows.length ? `<ul class="todo2">${rows.join('')}</ul>` : `<div class="empty"><b>You’re all caught up</b>Nothing is waiting on you right now.</div>`}
+    ${activeLanes(v).length ? `<button class="cramp-cta" data-act="cramp">${ic('cramp')}<span><b>Cramp: I’m stuck</b><small>Tell your coach privately, never in the group chat</small></span></button>` : ''}
+    ${notes.length ? `<div class="upd"><p class="muted">Latest updates</p>${notes.map(n => `<p>${av(n.from, 'xs')}<span>${esc(n.text)}</span></p>`).join('')}</div>` : ''}
+  </section>`;
+}
+function sprintPanel(){
+  const by = {work:0, quality:0, learning:0, help:0};
+  S.ledger.forEach(e => Object.entries(e.parts).forEach(([k, v]) => by[k] += v));
+  const total = sum(by);
+  const thanks = S.ledger.filter(e => e.kind === 'help').slice(0, 2);
+  const canFinish = S.viewer === 'tom' || S.viewer === 'ella';
+  return `<section class="panel sprint-p" aria-label="Sprint">
+    <div class="ph">
+      <div><h3>Sprint ${S.sprint.n}</h3><p class="muted">${esc(S.sprint.dates)}. Points go to the whole team, never to one person.</p></div>
+      <div class="phead-act"><button class="btn ghost sm" data-act="thank">${ic('heart')}Thank a teammate</button>${canFinish ? `<button class="btn amber sm" data-act="finish">Finish sprint</button>` : ''}</div>
+    </div>
+    <div class="sp-row">
+      <p class="sp-num">${total}<span>team points</span></p>
+      <div>
+        <div class="stackbar" aria-hidden="true">${total ? Object.entries(by).filter(([, v]) => v).map(([k, v]) => `<i style="flex:${v};background:${PTS[k].c}"></i>`).join('') : ''}</div>
+        <ul class="legend">${Object.entries(by).map(([k, v]) => `<li><i style="background:${PTS[k].c}"></i>${PTS[k].label} <b>${v}</b></li>`).join('')}</ul>
+      </div>
+    </div>
+    ${thanks.length ? `<ul class="feed" style="margin-top:14px">${thanks.map(e => `<li>${av(e.by, 'sm')}<span class="ft"><b>${esc(first(e.by))}</b> thanked <b>${esc(first(e.who))}</b><small>${esc(e.text)}</small></span><span class="fp"><span class="p-help">+3</span></span></li>`).join('')}</ul>` : ''}
+    <div class="lensrow">${lens('Kotter: short-term wins')}${lens('Team rewards, not rankings')}</div>
+  </section>`;
 }
 function laneRow(l, i){
   const n = l.checkpoints.length, d = l.checkpoints.filter(c => c.done).length;
@@ -1007,7 +1091,7 @@ function krRow(k){
 /* ---------- Lanes ---------- */
 function lanesView(){
   const v = S.viewer;
-  const F = {all:['All', () => true], mine:['Mine', l => l.runner === v], coach:['I coach', l => l.coach === v], locked:['Locked', l => l.status === 'locked'], review:['In review', l => l.status === 'review']};
+  const F = {all:['All', () => true], mine:['Mine', l => l.runner === v], coach:['I coach', l => l.coach === v]};
   const list = S.lanes.filter(F[U.laneFilter][1]);
   return `
   <div class="phead">
@@ -1245,7 +1329,7 @@ function finishView(){
       </div>
       ${helps.length ? `<div class="fin-thx"><p>Thank-yous this sprint</p><ul>${helps.map(h => `<li>${av(h.by, 'xs')}<span><b>${esc(first(h.by))}</b> thanked ${esc(first(h.who))}: ${esc(h.text)}</span></li>`).join('')}</ul></div>` : ''}
       <div class="lensrow" style="justify-content:center;margin-top:20px">${lens('Kotter: celebrate short-term wins')}</div>
-      <div class="fin-act"><button class="btn amber" data-act="next-sprint">Start sprint ${S.sprint.n + 1}</button><button class="btn light" data-act="close">Back to sprint</button></div>
+      <div class="fin-act"><button class="btn amber" data-act="next-sprint">Start sprint ${S.sprint.n + 1}</button><button class="btn light" data-act="close">Back to the race</button></div>
     </div>
   </div>`;
 }
@@ -1255,7 +1339,7 @@ function teamView(){
   return `
   <div class="phead">
     <div>${split('Team', 'Vėjas Studio')}
-      <p class="psub">Role cards for the content and growth team, 6 of 24 people. Each card shows the person’s role, their goals this month and who coaches them.</p>
+      <p class="psub">Role cards for 6 of the 24 people, the weekly check-in, and where Vėjas Studio is in its change from 5 people to 24.</p>
       <div class="lensrow">${lens('Fayol: unity of command')}${lens('Situational leadership')}</div>
     </div>
   </div>
@@ -1266,7 +1350,8 @@ function teamView(){
       <div class="rc-g"><small>This month</small><ul>${p.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>
       <div class="rc-s">${p.skills.slice(0, 3).map(s => `<span class="tag">${esc(s.name)}, level ${lvl(s)}</span>`).join('')}</div>
     </div>
-  </button>`).join('')}</div>`;
+  </button>`).join('')}</div>
+  ${companyBody()}`;
 }
 function styleOf(r){ return r.skill < 50 ? (r.conf >= 50 ? 'Directing' : 'Coaching') : (r.conf >= 50 ? 'Delegating' : 'Supporting'); }
 function personDrawer(p){
@@ -1294,7 +1379,8 @@ function personDrawer(p){
 }
 
 /* ---------- Company ---------- */
-function companyView(){
+function companyView(){ return companyBody(); }
+function companyBody(){
   const pu = S.pulse, me = pu.answered[S.viewer];
   const rate = Math.round(pu.n / pu.total * 100);
   const steps = [
@@ -1310,10 +1396,7 @@ function companyView(){
   const path = sizes.map(([, n], i) => `${i ? 'L' : 'M'}${px(i)},${py(n)}`).join(' ');
   const chart = (vals, label) => `<div><p class="muted" style="font-weight:500;color:var(--ink)">${label}</p><div class="minichart">${vals.map((v, i) => `<div class="mc ${i === vals.length - 1 ? 'now' : ''}"><b>${v.toFixed(1)}</b><i style="height:${v / 5 * 100}%"></i><small>${pu.weeks[i]}</small></div>`).join('')}</div></div>`;
   return `
-  <div class="phead">
-    <div>${split('Company', 'Pulse and journey')}<p class="psub">How the team feels each week, and where Vėjas Studio is in its change from 5 people to 24.</p></div>
-  </div>
-  <div class="cols even">
+  <div class="cols even" style="margin-top:28px">
     <section class="panel">
       <div class="ph"><div><h3>Your weekly check-in</h3><p class="muted">Week 49. Takes ten seconds and is fully anonymous.</p></div>${lens('Hawthorne: people do better when they feel heard')}</div>
       ${me ? `<div class="thanks">${ic('check')}<span><b>Thanks, your answers are in.</b>They were added to the team average without your name. Next check-in opens on Monday.</span></div>` : `
@@ -1375,25 +1458,28 @@ function laneForm(pre){
   return `<div class="mh"><h2 id="dlg-title">${pre.stretch ? 'New stretch lane' : 'New lane'}</h2><button class="x" data-act="close" aria-label="Close">${ic('x')}</button></div>
     <p class="mlead">One runner, one coach and a clear finish line.</p>
     <div class="field"><label for="f-title">Task</label><input class="inp" id="f-title" placeholder="e.g. Write captions for the spring lookbook" value="${esc(pre.title || '')}"><p class="err" id="f-err" hidden></p></div>
-    <div class="g2">
-      <div class="field"><label for="f-race">Race</label><select class="inp" id="f-race" data-chg="f-race">${S.races.map(r => `<option value="${r.id}" ${r.id === r0 ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</select></div>
-      <div class="field"><label for="f-kr">Key result it moves</label><select class="inp" id="f-kr">${krOptions(r0)}</select></div>
-    </div>
-    <div class="field"><label for="f-runner">Runner: the one owner ${lens('Fayol: division of work')}</label><select class="inp" id="f-runner" data-chg="f-validate">${S.people.map(p => `<option value="${p.id}" ${p.id === (pre.runner || 'mark') ? 'selected' : ''}>${esc(p.name)}, ${esc(p.role.toLowerCase())}</option>`).join('')}</select></div>
-    <div class="field"><span class="flabel" id="f-coach-l">Coach: who approves it? ${lens('Fayol: unity of command')}</span>
+    <div class="field"><label for="f-runner">Runner: who does it ${lens('Fayol: division of work')}</label><select class="inp" id="f-runner" data-chg="f-validate">${S.people.map(p => `<option value="${p.id}" ${p.id === (pre.runner || 'mark') ? 'selected' : ''}>${esc(p.name)}, ${esc(p.role.toLowerCase())}</option>`).join('')}</select></div>
+    <div class="field"><span class="flabel" id="f-coach-l">Coach: who approves it ${lens('Fayol: unity of command')}</span>
       <div class="chipsel" id="f-coaches" role="group" aria-labelledby="f-coach-l">${S.people.map(p => `<button type="button" aria-pressed="${pre.coach === p.id}" data-act="f-coach" data-id="${p.id}">${av(p.id, 'xs')}${esc(first(p.id))}</button>`).join('')}</div>
       <div id="f-coach-msg" aria-live="polite"></div>
     </div>
-    <div class="g2">
-      <div class="field"><label for="f-skill">Skill it builds</label><select class="inp" id="f-skill"><option value="">None</option>${skills.map(s => opt(s, pre.skill)).join('')}</select></div>
-      <div class="field"><span class="flabel">Lane type</span><label class="check" style="padding:6px 0 0"><input type="checkbox" id="f-stretch" ${pre.stretch ? 'checked' : ''}><span>Stretch lane<small style="color:var(--moss);font-weight:400">A bit beyond the runner’s level. +5 learning points.</small></span></label></div>
-    </div>
-    <div class="field"><label for="f-done">Done means… ${lens('Clear expectations')}</label><textarea class="inp" id="f-done" data-in="f-validate" placeholder="What exactly does finished look like? One point per line: numbers, format, where it goes."></textarea><span class="hint" id="f-done-hint"></span></div>
+    <div class="field"><label for="f-done">Done means… ${lens('Clear expectations')}</label><textarea class="inp" id="f-done" data-in="f-validate" placeholder="What does finished look like? One point per line: numbers, format, where it goes."></textarea><span class="hint" id="f-done-hint"></span></div>
     <div class="g2">
       <div class="field"><label for="f-ask">Ask questions in</label><select class="inp" id="f-ask">${['Slack thread','Email','Weekly 1:1','Notion comments'].map(x => opt(x, 'Slack thread')).join('')}</select></div>
       <div class="field"><label for="f-files">Files go to</label><select class="inp" id="f-files">${['Notion','Google Drive','Figma','Dropbox'].map(x => opt(x, 'Notion')).join('')}</select></div>
     </div>
-    <div class="field"><label for="f-cps">Checkpoints on the track</label><textarea class="inp" id="f-cps" placeholder="Draft&#10;Review&#10;Final"></textarea><span class="hint">One per line. Left empty, the lane uses Draft, Review and Final.</span></div>
+    <details class="more-opts" ${pre.stretch ? 'open' : ''}>
+      <summary>More options <span>race, key result, checkpoints, skill, stretch lane</span></summary>
+      <div class="g2">
+        <div class="field"><label for="f-race">Race</label><select class="inp" id="f-race" data-chg="f-race">${S.races.map(r => `<option value="${r.id}" ${r.id === r0 ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</select></div>
+        <div class="field"><label for="f-kr">Key result it moves</label><select class="inp" id="f-kr">${krOptions(r0)}</select></div>
+      </div>
+      <div class="field"><label for="f-cps">Checkpoints on the track</label><textarea class="inp" id="f-cps" placeholder="Draft&#10;Review&#10;Final"></textarea><span class="hint">One per line. Left empty, the lane uses Draft, Review and Final.</span></div>
+      <div class="g2">
+        <div class="field"><label for="f-skill">Skill it builds</label><select class="inp" id="f-skill"><option value="">None</option>${skills.map(s => opt(s, pre.skill)).join('')}</select></div>
+        <div class="field"><span class="flabel">Lane type</span><label class="check" style="padding:6px 0 0"><input type="checkbox" id="f-stretch" ${pre.stretch ? 'checked' : ''}><span>Stretch lane<small style="color:var(--moss);font-weight:400">A bit beyond the runner’s level. +5 learning points.</small></span></label></div>
+      </div>
+    </details>
     <div class="mfoot"><button class="btn ghost" data-act="close">Cancel</button><button class="btn" id="f-save" data-act="save-lane">Save lane</button></div>`;
 }
 const krOptions = rid => raceOf(rid).krs.map(k => `<option value="${k.id}">${esc(k.text)}</option>`).join('');
@@ -1472,13 +1558,8 @@ function thankForm(){
     <div class="mfoot"><button class="btn ghost" data-act="close">Cancel</button><button class="btn" data-act="send-thanks">${ic('heart')}Send thanks</button></div>`;
 }
 function moreSheet(){
-  const n = inboxFor(S.viewer).length;
-  return `<div class="mh"><h2 id="dlg-title">More</h2><button class="x" data-act="close" aria-label="Close">${ic('x')}</button></div>
-    <div class="more-list">
-      ${['team','company','inbox'].map(k => `<button data-act="go" data-id="${k}">${ic(PAGES[k].icon)}${PAGES[k].label}${k === 'inbox' && n ? `<span class="badge">${n}</span>` : ''}</button>`).join('')}
-    </div>
-    <div class="more-sep"></div>
-    <p class="more-k">Viewing as</p>
+  return `<div class="mh"><h2 id="dlg-title">You</h2><button class="x" data-act="close" aria-label="Close">${ic('x')}</button></div>
+    <p class="more-k">See the app as</p>
     <div class="more-list">${S.people.map(p => `<button data-act="viewer" data-id="${p.id}" ${p.id === S.viewer ? 'style="background:var(--pine-l)"' : ''}>${av(p.id, 'sm')}<span>${esc(p.name)}<small style="display:block;color:var(--moss);font-size:12.5px">${esc(p.role)}</small></span></button>`).join('')}</div>
     <div class="more-sep"></div>
     <button class="lens-tg dark" data-act="lens" aria-pressed="${S.lens}">${ic('lens')}Theory lens<span class="sw"></span></button>
@@ -1491,7 +1572,7 @@ function moreSheet(){
 function renderChrome(){
   const v = S.viewer, n = inboxFor(v).length, canCramp = activeLanes(v).length > 0;
   document.body.classList.toggle('nolens', !S.lens);
-  $('#nav').innerHTML = NAV.map(k => `<button data-act="go" data-id="${k}" ${U.page === k ? 'aria-current="page"' : ''} title="${PAGES[k].label}">${ic(PAGES[k].icon)}<span class="nl">${PAGES[k].label}</span>${k === 'inbox' && n ? `<span class="badge">${n}</span>` : ''}</button>`).join('');
+  $('#nav').innerHTML = NAV.map(k => `<button data-act="go" data-id="${k}" ${U.page === k ? 'aria-current="page"' : ''} title="${PAGES[k].label}">${ic(PAGES[k].icon)}<span class="nl">${PAGES[k].label}</span>${k === 'race' && n ? `<span class="badge">${n}</span>` : ''}</button>`).join('');
   $('#sidefoot').innerHTML = `
     ${canCramp ? `<button class="side-cramp" data-act="cramp" title="Cramp: I’m stuck">${ic('cramp')}<span class="nl">Cramp: I’m stuck</span></button>` : ''}
     <button class="lens-tg" data-act="lens" aria-pressed="${S.lens}" title="Theory lens">${ic('lens')}<span class="nl">Theory lens</span><span class="sw"></span></button>
@@ -1500,10 +1581,7 @@ function renderChrome(){
       <button class="who-btn" data-act="who-menu" aria-expanded="${U.menu}" aria-haspopup="menu" title="Switch person">${av(v)}<span class="nl"><small>Viewing as</small><b>${esc(P(v).name)}</b></span>${ic('chev')}</button>
     </div>
     <button class="reset" data-act="reset" title="Reset demo data">${ic('reset')}<span>Reset demo data</span></button>`;
-  $('#tabbar').innerHTML = [...TABS, 'more'].map(k => k === 'more'
-    ? `<button data-act="more" ${['team','company','inbox'].includes(U.page) ? 'aria-current="page"' : ''}>${ic('more')}More${n ? `<span class="badge">${n}</span>` : ''}</button>`
-    : `<button data-act="go" data-id="${k}" ${U.page === k ? 'aria-current="page"' : ''}>${ic(PAGES[k].icon)}${PAGES[k].label}</button>`).join('');
-  $('#mt-inbox').innerHTML = ic('inbox') + (n ? '<span class="dot"></span>' : '');
+  $('#tabbar').innerHTML = TABS.map(k => `<button data-act="go" data-id="${k}" ${U.page === k ? 'aria-current="page"' : ''}>${ic(PAGES[k].icon)}${PAGES[k].label}${k === 'race' && n ? `<span class="badge">${n}</span>` : ''}</button>`).join('');
   $('#mt-av').innerHTML = av(v);
   const fab = $('#fab');
   fab.hidden = !(canCramp && ['race','lanes','growth'].includes(U.page));
@@ -1610,6 +1688,7 @@ const A = {
   thank(){ openLayer({type:'thank'}); },
   finish(){ openLayer({type:'finish'}); confetti(); },
   more(){ openLayer({type:'more'}); },
+  welcomed(){ S.welcomed = true; save(); render(); },
   'who-menu'(){ U.menu = !U.menu; renderChrome(); },
   viewer(t){ S.viewer = t.dataset.id; U.menu = false; U.layer = null; save(); render(); toast(`Now viewing as ${P(S.viewer).name}`); },
   lens(){ S.lens = !S.lens; save(); render(); },
