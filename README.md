@@ -1,0 +1,28 @@
+# OnTrack
+
+OnTrack helps a start-up that is growing from 5 to 25 people give its Gen Z team clear roles, goals and feedback, so people stay motivated through the change. Built for the Topic 10 Hackathon, challenge E3: From 5 to 25, outgrowing the founders.
+
+**Live app:** https://charming-strudel-6bb105.netlify.app/
+
+## How it works
+
+The whole team runs one race toward each project's objective. Every task is a lane with one runner who owns it and one coach who approves it. Points go to the team and come from approved work, first-try quality, learning and helping a teammate, never from speed.
+
+## Course models inside the app
+
+| Model | Where the user sees it |
+|---|---|
+| OKRs | Race tab: the objective is the finish line and key results are checkpoints. A key result without a number shows "Can't place this checkpoint". |
+| Fayol: division of work, unity of command | New lane form: one runner and exactly one coach. Picking two coaches shows a warning and blocks saving. |
+| Clear expectations | A lane stays locked until its "Done means" card is written. The runner ticks it as a quality self-check before review. |
+| Situational leadership | Team tab: open a person to see skill and confidence and the matching Directing, Coaching, Supporting or Delegating style. Only the person and their coach see it. |
+| Psychological safety | Cramp button sends a private "I'm stuck" to the coach. "Needs changes" never removes points. |
+| Hawthorne effect | Company tab: anonymous weekly pulse check-in and team results. |
+| Kotter: short-term wins | Sprint tab: team score, quick wins and the Finish sprint podium. |
+| Lewin and ADKAR | Company tab: change journey showing where the company is now. |
+
+Use **Theory lens** (sidebar, or More on a phone) to show or hide the theory labels, and **Viewing as** to switch between the founder, a team lead and a new hire.
+
+## Tech
+
+One self-contained `index.html` file: HTML, CSS and plain JavaScript with the Poppins font. The demo data is fictional and is stored only in the visitor's browser. The repository contains no keys or passwords.
