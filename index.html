@@ -630,6 +630,57 @@ input[type=range]:disabled{opacity:.7}
   .tabbar button{font-size:10.5px}
 }
 
+/* ---------- Clear structure: sections, Ask band, note cards ---------- */
+.sec{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin:44px 0 16px;padding-top:22px;border-top:1px solid var(--line)}
+.sec.first{margin-top:6px;padding-top:0;border-top:0}
+.sec h2{font-size:22px;font-weight:600;line-height:1.2}
+.sec p{color:var(--moss);font-size:14px;margin-top:4px;max-width:60ch}
+.ask-band{background:var(--pine);color:#fff;border-radius:var(--r-xl);padding:28px 30px 24px}
+.ask-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ask-head h2{font-size:26px;font-weight:600;line-height:1.15}
+.ask-head p{color:rgba(255,255,255,.6);font-size:13.5px;margin-top:4px}
+.ask-stats{display:flex}
+.ask-stats li{padding:0 18px;border-left:1px solid rgba(255,255,255,.2);font-size:12px;color:rgba(255,255,255,.6)}
+.ask-stats li:first-child{border-left:0;padding-left:0}
+.ask-stats b{display:block;font-size:24px;font-weight:300;color:#fff;line-height:1.1}
+.ask-band .ask-in{background:#fff;border-color:#fff}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.ask-chips button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;border-radius:99px;padding:6px 13px;font-size:13px;font-weight:500;transition:background .15s,border-color .15s}
+@media (hover:hover){.ask-chips button:hover{background:var(--amber);border-color:var(--amber)}}
+.ask-band .mq{background:var(--amber)}
+.ask-band .ma>div{background:#fff;color:var(--ink)}
+.ask-band .ma>.ic{background:rgba(255,255,255,.1);color:#F2A777}
+.ask-band .lensrow{margin-top:16px}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.note{--tc:var(--ink);display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--tc);border-radius:16px;padding:15px 16px 13px;transition:border-color .15s,transform .15s}
+.note:hover{border-color:var(--moss-2);border-top-color:var(--tc)}
+.t-playbook{--tc:#1E1E1E}.t-lesson{--tc:var(--amber)}.t-example{--tc:#5E8C74}.t-draft{--tc:var(--baltic)}.t-faq{--tc:#8C8C8C}
+.note-k{font-size:12px;font-weight:600;color:var(--tc)}
+.t-playbook .note-k{color:var(--ink)}
+.note b{font-weight:600;font-size:15px;line-height:1.35}
+.note small{font-size:13px;color:var(--moss);line-height:1.45;flex:1}
+.note-f{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--moss);margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.note-h{margin-left:auto;display:flex;align-items:center;gap:4px;color:var(--amber-ink);font-weight:600}
+.note-h .ic{width:14px;height:14px}
+.experts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.experts li{display:flex;gap:10px;align-items:center;background:var(--mist);border-radius:14px;padding:10px 12px;min-width:0}
+.experts b{display:block;font-weight:600;font-size:13.5px;line-height:1.3}
+.experts small{display:block;font-size:12px;color:var(--moss)}
+.tips2 li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+.tips2 li:first-child{border-top:0;padding-top:0}
+.tips2 small{display:block;font-size:12px;font-weight:600;color:var(--amber-ink)}
+.ti{width:32px;height:32px;border-radius:10px;background:var(--amber-2);color:var(--amber);display:grid;place-items:center;flex:none}
+.ti .ic{width:17px;height:17px}
+@media (max-width:760px){
+  .sec{margin:32px 0 12px;padding-top:18px}
+  .sec h2{font-size:19px}
+  .ask-band{padding:20px 16px 18px;border-radius:24px;margin:0 -4px}
+  .ask-head h2{font-size:21px}
+  .ask-stats b{font-size:20px}
+  .experts{grid-template-columns:1fr}
+  .notes{grid-template-columns:1fr}
+}
+
 /* ---------- Inbox ---------- */
 .ib{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
 .ibi{display:flex;gap:14px;padding:18px 22px;border-top:1px solid var(--line);align-items:flex-start}
@@ -1127,61 +1178,72 @@ function brainView(){
   const v = S.viewer, B = U.brain, tips = BRAIN_TIPS[v];
   const FIL = {all:'All', playbook:'Playbooks', lesson:'Lessons', example:'Examples', draft:'Drafts', faq:'Answers'};
   const chips = ['What should I work on?', 'How do we write captions?', 'Who knows Mailchimp?', 'How do I level up?'];
+  const helpedTotal = brainAll().reduce((a, e) => a + e.helped, 0);
   return `
   <div class="phead">
     <div>${split('Brain', 'What we know')}
-      <p class="psub">Everything the team learns, saved in one place so nobody starts from zero. The Brain is a coach, not a judge.</p>
-      <div class="lensrow">${lens('ADKAR: knowledge and ability')}${lens('Psychological safety: mistakes are shared, not hidden')}</div>
+      <p class="psub">The team’s shared memory. Ask it, learn from it, add to it. A coach, never a judge.</p>
     </div>
     <button class="btn" data-act="share">${ic('plus')}Share what you learned</button>
   </div>
-  <section class="panel ask" aria-label="Ask the Brain">
+
+  <section class="ask-band" aria-label="Ask the Brain">
+    <div class="ask-head">
+      <div><h2>Ask the Brain</h2><p>Answers come from what the team has saved in OnTrack.</p></div>
+      <ul class="ask-stats" aria-label="Brain in numbers">
+        <li><b>${brainAll().length}</b>notes</li><li><b>${helpedTotal}</b>times helped</li><li><b>${S.brain.questions.length}</b>open questions</li>
+      </ul>
+    </div>
     <div class="ask-row">
       <label class="sr" for="brain-input">Ask the Brain</label>
-      <input class="inp ask-in" id="brain-input" placeholder="Ask the Brain: how do we…, who knows…, what should I work on?" autocomplete="off">
+      <input class="inp ask-in" id="brain-input" placeholder="How do we…, who knows…, what should I work on?" autocomplete="off">
       <button class="btn amber" data-act="brain-ask">Ask</button>
     </div>
-    <div class="ask-chips">${chips.map(c => `<button class="tag" data-act="brain-chip" data-q="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <div class="ask-chips">${chips.map(c => `<button data-act="brain-chip" data-q="${esc(c)}">${esc(c)}</button>`).join('')}</div>
     <div id="brain-chat">${chatHtml()}</div>
-    <p class="hint">Answers come from what this team has saved in OnTrack.</p>
+    <div class="lensrow">${lens('ADKAR: knowledge and ability')}</div>
   </section>
-  <div class="cols">
-    <section class="panel">
-      <div class="ph"><div><h3>Library</h3><p class="muted">${brainAll().length} notes from the team</p></div></div>
-      <div class="lib-tools">
-        <div class="seg" role="group" aria-label="Filter notes">${Object.entries(FIL).map(([k, lab]) => `<button aria-pressed="${B.filter === k}" data-act="brain-filter" data-id="${k}">${lab}</button>`).join('')}</div>
-        <input class="inp lib-q" id="brain-q" data-in="brain-q" placeholder="Search notes" value="${esc(B.q)}" aria-label="Search notes">
-      </div>
-      <div id="brain-list">${libList()}</div>
-    </section>
-    <div class="stack-gap">
-      ${tips ? `<section class="panel">
-        <div class="ph"><div><h3>Your tips</h3><p class="muted">Private to you, your coach and the founders</p></div>${ic('lock')}</div>
-        <ul class="tips">
-          <li><small>Strength</small>${esc(tips.strength)}</li>
-          <li><small>Work on next</small>${esc(tips.focus)}</li>
-          <li><small>Trend</small>${esc(tips.trend)}</li>
-        </ul>
-      </section>` : ''}
-      <section class="panel">
-        <div class="ph"><div><h3>Who knows what</h3><p class="muted">Ask them, or ask the Brain</p></div></div>
-        <ul class="who-k">${experts().slice(0, 7).map(([skill, x]) => `<li>${av(x.p, 'sm')}<span><b>${esc(skill)}</b><small>${esc(P(x.p).name)}, level ${lvl({steps:x.steps})}</small></span></li>`).join('')}</ul>
-      </section>
-    </div>
+
+  <div class="sec">
+    <div><h2>Library</h2><p>Playbooks, lessons and mistakes, great examples and answers from the team</p></div>
+    <div class="lensrow" style="margin:0">${lens('Psychological safety: mistakes are shared, not hidden')}</div>
   </div>
-  <div class="cols">
+  <div class="lib-tools">
+    <div class="seg" role="group" aria-label="Filter notes">${Object.entries(FIL).map(([k, lab]) => `<button aria-pressed="${B.filter === k}" data-act="brain-filter" data-id="${k}">${lab}</button>`).join('')}</div>
+    <input class="inp lib-q" id="brain-q" data-in="brain-q" placeholder="Search notes" value="${esc(B.q)}" aria-label="Search notes">
+  </div>
+  <div id="brain-list">${libList()}</div>
+
+  <div class="sec"><div><h2>People and know-how</h2><p>Who to ask, and tips meant only for you</p></div></div>
+  <div class="cols even">
     <section class="panel">
-      <div class="ph"><div><h3>Automation path</h3><p class="muted">Repeated work moves step by step, freeing people for bigger work</p></div></div>
+      <div class="ph"><div><h3>Who knows what</h3><p class="muted">The go-to person for each skill</p></div></div>
+      <ul class="experts">${experts().slice(0, 8).map(([skill, x]) => `<li>${av(x.p, 'sm')}<span><b>${esc(skill)}</b><small>${esc(first(x.p))}, level ${lvl({steps:x.steps})}</small></span></li>`).join('')}</ul>
+    </section>
+    ${tips ? `<section class="panel">
+      <div class="ph"><div><h3>Your tips</h3><p class="muted">Private to you, your coach and the founders</p></div>${ic('lock')}</div>
+      <ul class="tips2">
+        <li><span class="ti">${ic('star')}</span><span><small>Strength</small>${esc(tips.strength)}</span></li>
+        <li><span class="ti">${ic('target')}</span><span><small>Work on next</small>${esc(tips.focus)}</span></li>
+        <li><span class="ti">${ic('stretch')}</span><span><small>Trend</small>${esc(tips.trend)}</span></li>
+      </ul>
+    </section>` : ''}
+  </div>
+
+  <div class="sec"><div><h2>Make work easier</h2><p>Repeated work moves toward automation, and knowledge gaps get filled</p></div></div>
+  <div class="cols even">
+    <section class="panel">
+      <div class="ph"><div><h3>Automation path</h3><p class="muted">${STAGES.join(', ')}</p></div></div>
       ${S.brain.auto.map((a, i) => `<div class="au">
-        <div class="au-h"><b>${esc(a.task)}</b><span class="muted">${STAGES[a.stage]}</span></div>
+        <div class="au-h"><b>${esc(a.task)}</b><span class="tag ${a.stage === 4 ? 'pine' : ''}">${STAGES[a.stage]}</span></div>
         <div class="au-bar" aria-hidden="true">${STAGES.map((st, k) => `<i class="${k <= a.stage ? 'on' : ''}" title="${st}"></i>`).join('')}</div>
-        <div class="au-f"><p>${av(a.owner, 'xs')}<span>${esc(a.note)}</span></p>${a.stage < 4 ? `<button class="btn ghost sm" data-act="auto-next" data-i="${i}">Move to ${STAGES[a.stage + 1]}</button>` : `<span class="tag pine">Done</span>`}</div>
+        <div class="au-f"><p>${av(a.owner, 'xs')}<span>${esc(a.note)}</span></p>${a.stage < 4 ? `<button class="btn ghost sm" data-act="auto-next" data-i="${i}">Move to ${STAGES[a.stage + 1]}</button>` : ''}</div>
       </div>`).join('')}
     </section>
     <section class="panel">
-      <div class="ph"><div><h3>Gaps to fill</h3><p class="muted">Knowledge only one person has, and questions nobody has answered yet</p></div></div>
+      <div class="ph"><div><h3>Gaps to fill</h3><p class="muted">Know-how only one person has, and unanswered questions</p></div></div>
       ${S.brain.auto.filter(a => a.stage === 0).map(a => `<div class="gap">${ic('alert')}<span><b>Only ${esc(first(a.owner))} knows: ${esc(a.task.toLowerCase())}</b><small>If ${esc(first(a.owner))} is away, nobody can do it. A playbook fixes that.</small></span></div>`).join('')}
-      <p class="flabel" style="margin:16px 0 4px">Open questions</p>
+      <p class="flabel" style="margin:18px 0 4px">Open questions</p>
       ${S.brain.questions.length ? `<ul class="oq">${S.brain.questions.map(q => `<li><span>${esc(q.text)}<small>Asked by ${esc(first(q.by))}, ${esc(q.date)}</small></span><button class="btn ghost sm" data-act="answer-q" data-id="${q.id}">Answer</button></li>`).join('')}</ul>` : `<div class="empty" style="padding:12px 0"><b>No open questions</b>Every question so far has an answer.</div>`}
     </section>
   </div>`;
@@ -1194,12 +1256,12 @@ function libList(){
   const total = list.length, more = !B.all && !B.q.trim() && total > 6;
   if(more) list = list.slice(0, 6);
   const snip = e => { const ln = (e.body || '').split('\n'); let t = e.type === 'example' ? (ln.find(x => x.includes(' said: ')) || '') : ln[0].replace(/^\d\.\s*/, ''); return t.length > 110 ? t.slice(0, t.lastIndexOf(' ', 108)) + '…' : t; };
-  return `<ul class="lib">${list.map(e => `<li><button class="be" data-act="open-entry" data-id="${e.id}">
-    <span class="be-top"><span class="tag ${BTYPE[e.type].cls}">${BTYPE[e.type].label}</span><span class="be-by">${av(e.by, 'xs')}${esc(first(e.by))}</span></span>
+  return `<div class="notes">${list.map(e => `<button class="note t-${e.type}" data-act="open-entry" data-id="${e.id}">
+    <span class="note-k">${BTYPE[e.type].label}</span>
     <b>${esc(e.title)}</b>
     <small>${esc(snip(e))}</small>
-    <span class="be-help">Helped ${e.helped} ${e.helped === 1 ? 'person' : 'people'}</span>
-  </button></li>`).join('')}</ul>${more ? `<button class="btn ghost sm" style="margin-top:10px" data-act="brain-all">Show all ${total} notes</button>` : ''}`;
+    <span class="note-f">${av(e.by, 'xs')}<span>${esc(first(e.by))}</span><span class="note-h">${ic('heart')}${e.helped}</span></span>
+  </button>`).join('')}</div>${more ? `<button class="btn ghost sm" style="margin-top:12px" data-act="brain-all">Show all ${total} notes</button>` : ''}`;
 }
 function chatHtml(){
   return U.brain.chat.slice(-3).map(m => `<div class="msg"><p class="mq">${esc(m.q)}</p><div class="ma">${ic('brain')}<div><p>${esc(m.a.text)}</p>
@@ -1640,10 +1702,11 @@ function teamView(){
   return `
   <div class="phead">
     <div>${split('Team', 'Vėjas Studio')}
-      <p class="psub">Role cards for 6 of the 24 people, the weekly check-in, and where Vėjas Studio is in its change from 5 people to 24.</p>
+      <p class="psub">6 of the 24 people, how the team feels, and where Vėjas Studio is in its change from 5 people to 24.</p>
       <div class="lensrow">${lens('Fayol: unity of command')}${lens('Situational leadership')}</div>
     </div>
   </div>
+  <div class="sec first"><div><h2>Role cards</h2><p>Who does what, their goals this month and who coaches them. Open a card for more.</p></div></div>
   <div class="roster">${S.people.map(p => `<button class="rc" data-act="open-person" data-id="${p.id}">
     <div class="bib">${av(p.id, 'md')}<div><b>${esc(p.name)}</b><small>${esc(p.role)}, ${p.age}</small></div><span class="bib-n" aria-label="Runner number ${p.no}">${String(p.no).padStart(2, '0')}</span></div>
     <div class="rc-b">
@@ -1697,7 +1760,8 @@ function companyBody(){
   const path = sizes.map(([, n], i) => `${i ? 'L' : 'M'}${px(i)},${py(n)}`).join(' ');
   const chart = (vals, label) => `<div><p class="muted" style="font-weight:500;color:var(--ink)">${label}</p><div class="minichart">${vals.map((v, i) => `<div class="mc ${i === vals.length - 1 ? 'now' : ''}"><b>${v.toFixed(1)}</b><i style="height:${v / 5 * 100}%"></i><small>${pu.weeks[i]}</small></div>`).join('')}</div></div>`;
   return `
-  <div class="cols even" style="margin-top:28px">
+  <div class="sec"><div><h2>How the team feels</h2><p>A ten-second anonymous check-in each week</p></div></div>
+  <div class="cols even" style="margin-top:0">
     <section class="panel">
       <div class="ph"><div><h3>Your weekly check-in</h3><p class="muted">Week 49. Takes ten seconds and is fully anonymous.</p></div>${lens('Hawthorne: people do better when they feel heard')}</div>
       ${me ? `<div class="thanks">${ic('check')}<span><b>Thanks, your answers are in.</b>They were added to the team average without your name. Next check-in opens on Monday.</span></div>` : `
@@ -1712,8 +1776,9 @@ function companyBody(){
       <p class="insight">Clarity is up ${(pu.clarity.at(-1) - pu.clarity[0]).toFixed(1)} points since week 44, when lanes and Done means cards started.</p>
     </section>
   </div>
-  <section class="panel" style="margin-top:20px">
-    <div class="ph"><div><h3>Change journey</h3><p class="muted">Where we are in the change, step by step</p></div><div class="lensrow" style="margin:0">${lens('ADKAR')}${lens('Lewin: unfreeze, change, refreeze')}${lens('Kotter')}</div></div>
+  <div class="sec"><div><h2>Change journey</h2><p>Where Vėjas Studio is in the change from founders doing everything to the team running it</p></div></div>
+  <section class="panel">
+    <div class="ph"><div></div><div class="lensrow" style="margin:0">${lens('ADKAR')}${lens('Lewin: unfreeze, change, refreeze')}${lens('Kotter')}</div></div>
     <div class="lewin" aria-hidden="true"><div class="done">Unfreeze</div><div class="on">Change</div><div>Refreeze</div></div>
     <ol class="adkar">${steps.map(([t, d], i) => `<li class="step ${i < cur ? 'done' : i === cur ? 'cur' : ''}"><span class="sn">${i < cur ? ic('check').replace('class="ic ', 'style="width:14px;height:14px;stroke-width:3" class="ic ') : i + 1}</span><b>${t}</b>${i === cur ? '<span class="here">We are here</span>' : ''}<p>${d}</p></li>`).join('')}</ol>
     <div class="jgrid"><div>
