@@ -559,6 +559,77 @@ input[type=range]:disabled{opacity:.7}
   .sp-num{font-size:46px}
 }
 
+/* ---------- Brain ---------- */
+.ask{margin-bottom:20px}
+.ask-row{display:flex;gap:10px}
+.ask-in{font-size:16px;padding:14px 16px;border-color:var(--line)}
+.ask-in:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(184,71,0,.12)}
+.ask-row .btn{min-height:52px;padding:0 24px}
+.ask-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.ask-chips .tag{border:0;cursor:pointer;font-size:12.5px;padding:5px 11px}
+.ask-chips .tag:hover{background:var(--amber-2);color:var(--amber-ink)}
+.ask>.hint{margin-top:10px}
+.msg{margin-top:14px}
+.mq{margin-left:auto;width:fit-content;max-width:80%;background:var(--pine);color:#fff;border-radius:16px 16px 4px 16px;padding:9px 14px;font-size:14px}
+.ma{display:flex;gap:10px;margin-top:8px;align-items:flex-start}
+.ma>.ic{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--amber-2);color:var(--amber);flex:none}
+.ma>div{background:var(--mist);border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:14px;line-height:1.5;max-width:86%}
+.ma-acts{display:flex;flex-wrap:wrap;gap:6px}
+.ma-acts:not(:empty){margin-top:8px}
+.lib-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.lib-q{flex:1;min-width:160px;padding:9px 13px;font-size:14px}
+.lib li+li{border-top:1px solid var(--line)}
+.be{width:100%;display:flex;flex-direction:column;gap:4px;border:0;background:none;text-align:left;padding:13px 4px;border-radius:10px}
+.be:hover{background:#F7F7F5}
+.be-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.be-by{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--moss)}
+.be b{font-weight:600;font-size:14.5px;line-height:1.35}
+.be small{font-size:13px;color:var(--moss);line-height:1.45}
+.be-help{font-size:12px;color:var(--amber-ink);font-weight:500}
+.tag.blue{background:var(--baltic-2);color:var(--baltic)}
+.tips li{padding:11px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+.tips li:first-child{border-top:0;padding-top:0}
+.tips small{display:block;font-size:12px;font-weight:600;color:var(--amber-ink)}
+.ph>.ic{color:var(--moss-2);width:18px;height:18px}
+.who-k li{display:flex;gap:11px;align-items:center;padding:8px 0}
+.who-k b{display:block;font-weight:600;font-size:14px;line-height:1.3}
+.who-k small{display:block;font-size:12.5px;color:var(--moss)}
+.au{padding:13px 0;border-top:1px solid var(--line)}
+.au:first-of-type{border-top:0;padding-top:2px}
+.au-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.au-h b{font-weight:600;font-size:14.5px}
+.au-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0}
+.au-bar i{height:8px;border-radius:99px;background:var(--mist-2)}
+.au-bar i.on{background:var(--amber)}
+.au-f{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.au-f p{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--moss);flex:1;min-width:200px}
+.gap{display:flex;gap:10px;align-items:flex-start;background:var(--berry-2);color:var(--berry-ink);border-radius:14px;padding:11px 13px;margin-bottom:8px;font-size:13.5px;line-height:1.45}
+.gap .ic{color:var(--berry);width:18px;height:18px;margin-top:1px}
+.gap b{display:block;font-weight:600}
+.gap small{display:block;font-size:12.5px}
+.oq li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.oq li:first-child{border-top:0}
+.oq small{display:block;font-size:12.5px;color:var(--moss)}
+.df{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.df>div{background:var(--mist);border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.5}
+.df .fin2{background:var(--amber-2)}
+.df small{display:block;font-size:12px;font-weight:600;color:var(--moss);margin-bottom:4px}
+.ebody{margin-top:18px;font-size:14.5px;line-height:1.6}
+.ebody p+p,.ebody ul{margin-top:8px}
+.ebody ul li{padding-left:16px;position:relative}
+.ebody ul li::before{content:'';position:absolute;left:2px;top:.65em;width:6px;height:6px;border-radius:2px;background:var(--amber)}
+.helped{display:flex;gap:10px;align-items:center;margin-top:18px;background:var(--amber-2);color:var(--amber-ink);border-radius:14px;padding:11px 14px;font-size:13.5px}
+.helped .ic{width:18px;height:18px}
+.rowbtn.brain .ib{background:var(--amber-2);color:var(--amber)}
+@media (max-width:760px){
+  .ask-row{flex-direction:column}
+  .ask-row .btn{min-height:46px}
+  .df{grid-template-columns:1fr}
+  .mq{max-width:92%}
+  .ma>div{max-width:100%}
+  .tabbar button{font-size:10.5px}
+}
+
 /* ---------- Inbox ---------- */
 .ib{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
 .ibi{display:flex;gap:14px;padding:18px 22px;border-top:1px solid var(--line);align-items:flex-start}
@@ -729,6 +800,7 @@ const ICONS = {
   star:'<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
   reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 3.8v4.5H9"/>',
   stretch:'<path d="M4 19 10 13l3.5 3.5L20 10"/><path d="M15 10h5v5"/>',
+  brain:'<circle cx="6" cy="6.5" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="12.5" r="2.4"/><circle cx="5.5" cy="18.5" r="2.2"/><circle cx="18.5" cy="18" r="2.2"/><path d="M7.7 8l2.6 2.9M16.3 7.6l-2.8 3.2M7.4 17.2l2.9-2.9M16.6 16.6l-2.8-2.4"/>',
   spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>'
 };
 const ic = (n, cls='') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
@@ -870,7 +942,9 @@ function load(){ try{ const s = localStorage.getItem(KEY); return s ? JSON.parse
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 let S = load() || seed();
 if(!S || S.v !== 3) S = seed();
-const U = {page:'race', race:'r1', laneFilter:'all', layer:null, fresh:false, menu:false, firstTrack:true};
+const ensureBrain = () => { if(!S.brain) S.brain = seedBrain(); };
+ensureBrain();
+const U = {brain:{filter:'all', q:'', chat:[]}, page:'race', race:'r1', laneFilter:'all', layer:null, fresh:false, menu:false, firstTrack:true};
 const prevPos = {};
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -946,6 +1020,230 @@ function skillNames(){
   return [...s].sort();
 }
 
+
+/* ===========================================================
+   Brain: the company's internal database (from the Handover concept)
+   =========================================================== */
+const STAGES = ['Manual','Playbook','Template','AI-drafted','Automated'];
+const BTYPE = {playbook:{label:'Playbook', cls:'pine'}, lesson:{label:'Lesson', cls:'amber'}, example:{label:'Great example', cls:'pine'}, draft:{label:'Draft to final', cls:'blue'}, faq:{label:'Answer', cls:''}};
+const BRAIN_TIPS = {
+  tom:{strength:'Fast, clear approvals. Your runners rarely wait more than a day.', focus:'The investor update still takes you about 4 hours a week. Write a playbook so Ella can take part of it.', trend:'You handed over 6 lanes this month, up from 2.'},
+  ella:{strength:'Clear plans. Tom approved your last brief without changes.', focus:'Say who reviews each post, so work never waits on Tom.', trend:'You handed 3 lanes to Mark and Sofia this sprint.'},
+  mark:{strength:'Hooks. Ella praised your first lines in 2 of your last 3 reviews.', focus:'Calls to action came up in 2 reviews: end each caption with one clear next step.', trend:'Your first-try approvals went from 1 of 2 to 3 of 4 this month.'},
+  sofia:{strength:'Visual systems that feel like one family.', focus:'In onboarding docs, name a person for each tool.', trend:'You rate your skill lower than your work shows. You are ready for bigger lanes.'},
+  lukas:{strength:'Headlines that say what we do.', focus:'Keep subheadings to one line on phones.', trend:'Email automation is new for you. The Brain has a playbook to start from.'},
+  gabija:{strength:'Colour-matched photo sets.', focus:'Share your shot-list template so others can reuse it.', trend:'Your notes helped 5 people this month.'}
+};
+function seedBrain(){
+  return {
+    exHelped:{l4:5, l8:4},
+    entries:[
+      {id:'b1', type:'playbook', title:'How we write Instagram captions', by:'ella', helped:9, date:'14 Nov', tags:['copywriting','instagram','captions'],
+        body:'1. Start with a hook of seven words or fewer.\n2. One idea per caption.\n3. End with one clear call to action.\n4. 150 characters max.\n5. Run it through the brand voice checklist before review.'},
+      {id:'b2', type:'playbook', title:'How to publish a post', by:'ella', helped:6, date:'20 Nov', tags:['instagram','publishing','process'],
+        body:'1. Draft in Notion › Spring.\n2. Ask a teammate for a peer check.\n3. Send to your coach for review in OnTrack.\n4. Schedule in Later for 18:00 on weekdays.'},
+      {id:'b3', type:'lesson', title:'Mistake: we posted a customer quote before they approved it', by:'tom', helped:4, date:'6 Nov', tags:['quotes','customers','process'],
+        body:'What happened: we posted a quote from a customer before they saw the final wording.\nWhat we changed: every quote is checked with the customer first, in writing.\nWhy it is here: the mistake cost us one awkward email. Writing it down means nobody repeats it.'},
+      {id:'b4', type:'lesson', title:'Shoot a photo set at the same time of day', by:'gabija', helped:5, date:'2 Dec', tags:['photography','lighting'],
+        body:'Light changes every hour. Shoot the whole set in one session, lock white balance, and compare every frame to one reference shot.'},
+      {id:'b5', type:'draft', title:'Teaser caption: first draft and final', by:'mark', helped:3, date:'28 Nov', tags:['copywriting','captions'],
+        draft:'Our new spring collection is finally here and we are so excited to share it with all of you, check it out!',
+        final:'Spring just landed. Light layers for long walks. Shop the drop: link in bio.',
+        body:'What changed: a hook instead of an announcement, half the words, and one call to action at the end.'},
+      {id:'b6', type:'faq', title:'Who approves spending?', by:'tom', helped:7, date:'1 Dec', tags:['budget','approvals','money'],
+        body:'Tom approves anything over €500. From January, Ella approves content spending under €500.'},
+      {id:'b7', type:'faq', title:'Where do files go?', by:'ella', helped:8, date:'18 Nov', tags:['files','notion','drive','figma'],
+        body:'Text in Notion, photos and video in Google Drive, designs in Figma. Each lane says where its files go.'},
+      {id:'b8', type:'playbook', title:'Newsletter welcome flow in Mailchimp', by:'lukas', helped:1, date:'4 Dec', tags:['email','mailchimp','newsletter','email marketing'],
+        body:'Work in progress.\n1. Map the 3 emails: day 0, 2 and 5.\n2. Write copy and get a brand voice check from Ella.\n3. Build the automation and test with 5 people.'},
+      {id:'b9', type:'lesson', title:'A cramp on day one saved two days', by:'mark', helped:2, date:'25 Nov', tags:['help','cramp','learning'],
+        body:'I was stuck on the outreach list and used Cramp on the first morning instead of waiting. Ella showed me the template in ten minutes.'}
+    ],
+    auto:[
+      {task:'Investor update', owner:'tom', stage:0, note:'Only Tom writes it. Next: a playbook so Ella can help.'},
+      {task:'Payroll', owner:'tom', stage:0, note:'Only Tom knows it. Next: a playbook, then hand it to the accountant.'},
+      {task:'Publishing a post', owner:'ella', stage:1, note:'Playbook written. Next: a Notion template.'},
+      {task:'Weekly Instagram report', owner:'lukas', stage:2, note:'Template ready. Next: the Brain drafts it from last week’s numbers.'},
+      {task:'Caption first drafts', owner:'mark', stage:3, note:'The Brain drafts from approved captions. Mark edits and owns the final.'},
+      {task:'New-hire welcome email', owner:'lukas', stage:4, note:'Sends itself on day one.'}
+    ],
+    questions:[
+      {id:'q1', text:'How do we handle refunds for B2B clients?', by:'sofia', date:'5 Dec'},
+      {id:'q2', text:'Which font do we use for printed flyers?', by:'gabija', date:'3 Dec'}
+    ]
+  };
+}
+const STOP = new Set('the and for our how what who with you about can does are this that from into when where which why your have has was his her its they them their just get got any all out not but'.split(' '));
+const words = t => (t || '').toLowerCase().split(/[^a-z0-9ąčęėįšųūž€]+/).filter(w => w.length > 2 && !STOP.has(w)).map(w => w.length > 4 ? w.replace(/(es|s)$/, '') : w);
+function exEntry(l){
+  const rv = l.reviews.at(-1);
+  return {id:'ex-' + l.id, type:'example', title:l.title, by:l.runner, helped:S.brain.exHelped[l.id] || 3, date:rv?.date || '', tags:[(l.skill || '').toLowerCase()].filter(Boolean),
+    body:`Done means:\n${l.doneMeans.map(d => '- ' + d).join('\n')}\n\n${first(l.coach)} said: ${rv?.www || ''}`, laneId:l.id};
+}
+const brainAll = () => [...S.brain.entries, ...S.lanes.filter(l => l.example).map(exEntry)];
+const brainEntry = id => brainAll().find(e => e.id === id);
+function brainSearch(q){
+  const ws = words(q); if(!ws.length) return [];
+  return brainAll().map(e => {
+    const ti = e.title.toLowerCase(), tg = e.tags.join(' ').toLowerCase(), bo = ((e.body || '') + ' ' + (e.final || '')).toLowerCase();
+    let sc = 0; ws.forEach(w => { if(ti.includes(w)) sc += 3; if(tg.includes(w)) sc += 2; if(bo.includes(w)) sc += 1; });
+    return {e, sc};
+  }).filter(x => x.sc > 0).sort((a, b) => b.sc - a.sc).map(x => x.e);
+}
+function experts(){
+  const best = {};
+  S.people.forEach(p => p.skills.forEach(k => { if(!best[k.name] || k.steps > best[k.name].steps) best[k.name] = {p:p.id, steps:k.steps}; }));
+  return Object.entries(best).sort((a, b) => b[1].steps - a[1].steps);
+}
+function brainAnswer(q){
+  const t = q.toLowerCase(), v = S.viewer, p = P(v);
+  if(/what should i|work on|my next|to do/.test(t)){
+    const it = inboxFor(v)[0], own = todo(v)[0];
+    if(it && it.kind === 'review') return {text:`Start with the review ${first(it.l.runner)} is waiting for: “${it.l.title}”. A fast review keeps their lane moving.`, lane:it.l.id};
+    if(it && it.kind === 'cramp') return {text:`${first(it.c.from)} is stuck on “${lane(it.c.lane)?.title}”. Helping them first unblocks the team.`, lane:it.c.lane};
+    if(own) return {text:`${own.text}. ${own.sub}.`, lane:own.id};
+    return {text:'You’re all caught up. A good next step is a 5-minute lesson on the Growth tab, or asking your coach for a stretch lane.'};
+  }
+  if(/level up|next level|grow|promot|get better/.test(t)){
+    const k = [...p.skills].sort((a, b) => (3 - a.steps % 3) - (3 - b.steps % 3))[0];
+    if(!k) return {text:'Finish your first approved lane to start your first skill.'};
+    const need = 3 - k.steps % 3;
+    return {text:`You’re ${need} approved lane${need > 1 ? 's' : ''} away from level ${lvl(k) + 1} in ${k.name}. Take the 5-minute lesson, study a great example below, and ask ${p.lead ? first(p.lead) : 'your team'} for a stretch lane.`, skill:k.name};
+  }
+  const who = t.match(/who (knows|can help|is good at|is best at|understands)( me)?( with| about| at)? (.+)/);
+  if(who){
+    const ws = words(who[4]);
+    const hit = experts().find(([skill]) => ws.some(w => skill.toLowerCase().includes(w)));
+    const auth = brainSearch(who[4])[0];
+    if(hit) return {text:`${P(hit[1].p).name} knows ${hit[0].toLowerCase()} best (level ${lvl({steps:hit[1].steps})}).${auth ? ` ${first(auth.by)} also wrote “${auth.title}”.` : ''}`, entry:auth?.id};
+    if(auth) return {text:`${P(auth.by).name} wrote about this: “${auth.title}”.`, entry:auth.id};
+  }
+  const hits = brainSearch(q).slice(0, 2);
+  if(hits.length) return {text:`Here’s what the team has saved about this.`, entries:hits.map(e => e.id)};
+  S.brain.questions.unshift({id:uid(), text:q, by:v, date:today()}); save();
+  return {text:'Nobody has written this down yet. I added it to the open questions, so someone who knows can answer it. Asking is how the Brain learns.', open:true};
+}
+function brainView(){
+  const v = S.viewer, B = U.brain, tips = BRAIN_TIPS[v];
+  const FIL = {all:'All', playbook:'Playbooks', lesson:'Lessons', example:'Examples', draft:'Drafts', faq:'Answers'};
+  const chips = ['What should I work on?', 'How do we write captions?', 'Who knows Mailchimp?', 'How do I level up?'];
+  return `
+  <div class="phead">
+    <div>${split('Brain', 'What we know')}
+      <p class="psub">Everything the team learns, saved in one place so nobody starts from zero. The Brain is a coach, not a judge.</p>
+      <div class="lensrow">${lens('ADKAR: knowledge and ability')}${lens('Psychological safety: mistakes are shared, not hidden')}</div>
+    </div>
+    <button class="btn" data-act="share">${ic('plus')}Share what you learned</button>
+  </div>
+  <section class="panel ask" aria-label="Ask the Brain">
+    <div class="ask-row">
+      <label class="sr" for="brain-input">Ask the Brain</label>
+      <input class="inp ask-in" id="brain-input" placeholder="Ask the Brain: how do we…, who knows…, what should I work on?" autocomplete="off">
+      <button class="btn amber" data-act="brain-ask">Ask</button>
+    </div>
+    <div class="ask-chips">${chips.map(c => `<button class="tag" data-act="brain-chip" data-q="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <div id="brain-chat">${chatHtml()}</div>
+    <p class="hint">Answers come from what this team has saved in OnTrack.</p>
+  </section>
+  <div class="cols">
+    <section class="panel">
+      <div class="ph"><div><h3>Library</h3><p class="muted">${brainAll().length} notes from the team</p></div></div>
+      <div class="lib-tools">
+        <div class="seg" role="group" aria-label="Filter notes">${Object.entries(FIL).map(([k, lab]) => `<button aria-pressed="${B.filter === k}" data-act="brain-filter" data-id="${k}">${lab}</button>`).join('')}</div>
+        <input class="inp lib-q" id="brain-q" data-in="brain-q" placeholder="Search notes" value="${esc(B.q)}" aria-label="Search notes">
+      </div>
+      <div id="brain-list">${libList()}</div>
+    </section>
+    <div class="stack-gap">
+      ${tips ? `<section class="panel">
+        <div class="ph"><div><h3>Your tips</h3><p class="muted">Private to you, your coach and the founders</p></div>${ic('lock')}</div>
+        <ul class="tips">
+          <li><small>Strength</small>${esc(tips.strength)}</li>
+          <li><small>Work on next</small>${esc(tips.focus)}</li>
+          <li><small>Trend</small>${esc(tips.trend)}</li>
+        </ul>
+      </section>` : ''}
+      <section class="panel">
+        <div class="ph"><div><h3>Who knows what</h3><p class="muted">Ask them, or ask the Brain</p></div></div>
+        <ul class="who-k">${experts().slice(0, 7).map(([skill, x]) => `<li>${av(x.p, 'sm')}<span><b>${esc(skill)}</b><small>${esc(P(x.p).name)}, level ${lvl({steps:x.steps})}</small></span></li>`).join('')}</ul>
+      </section>
+    </div>
+  </div>
+  <div class="cols">
+    <section class="panel">
+      <div class="ph"><div><h3>Automation path</h3><p class="muted">Repeated work moves step by step, freeing people for bigger work</p></div></div>
+      ${S.brain.auto.map((a, i) => `<div class="au">
+        <div class="au-h"><b>${esc(a.task)}</b><span class="muted">${STAGES[a.stage]}</span></div>
+        <div class="au-bar" aria-hidden="true">${STAGES.map((st, k) => `<i class="${k <= a.stage ? 'on' : ''}" title="${st}"></i>`).join('')}</div>
+        <div class="au-f"><p>${av(a.owner, 'xs')}<span>${esc(a.note)}</span></p>${a.stage < 4 ? `<button class="btn ghost sm" data-act="auto-next" data-i="${i}">Move to ${STAGES[a.stage + 1]}</button>` : `<span class="tag pine">Done</span>`}</div>
+      </div>`).join('')}
+    </section>
+    <section class="panel">
+      <div class="ph"><div><h3>Gaps to fill</h3><p class="muted">Knowledge only one person has, and questions nobody has answered yet</p></div></div>
+      ${S.brain.auto.filter(a => a.stage === 0).map(a => `<div class="gap">${ic('alert')}<span><b>Only ${esc(first(a.owner))} knows: ${esc(a.task.toLowerCase())}</b><small>If ${esc(first(a.owner))} is away, nobody can do it. A playbook fixes that.</small></span></div>`).join('')}
+      <p class="flabel" style="margin:16px 0 4px">Open questions</p>
+      ${S.brain.questions.length ? `<ul class="oq">${S.brain.questions.map(q => `<li><span>${esc(q.text)}<small>Asked by ${esc(first(q.by))}, ${esc(q.date)}</small></span><button class="btn ghost sm" data-act="answer-q" data-id="${q.id}">Answer</button></li>`).join('')}</ul>` : `<div class="empty" style="padding:12px 0"><b>No open questions</b>Every question so far has an answer.</div>`}
+    </section>
+  </div>`;
+}
+function libList(){
+  const B = U.brain;
+  let list = B.q.trim() ? brainSearch(B.q) : brainAll();
+  if(B.filter !== 'all') list = list.filter(e => e.type === B.filter);
+  if(!list.length) return `<div class="empty"><b>Nothing found</b>Try other words, or share what you know so the next person finds it.</div>`;
+  const total = list.length, more = !B.all && !B.q.trim() && total > 6;
+  if(more) list = list.slice(0, 6);
+  const snip = e => { const ln = (e.body || '').split('\n'); let t = e.type === 'example' ? (ln.find(x => x.includes(' said: ')) || '') : ln[0].replace(/^\d\.\s*/, ''); return t.length > 110 ? t.slice(0, t.lastIndexOf(' ', 108)) + '…' : t; };
+  return `<ul class="lib">${list.map(e => `<li><button class="be" data-act="open-entry" data-id="${e.id}">
+    <span class="be-top"><span class="tag ${BTYPE[e.type].cls}">${BTYPE[e.type].label}</span><span class="be-by">${av(e.by, 'xs')}${esc(first(e.by))}</span></span>
+    <b>${esc(e.title)}</b>
+    <small>${esc(snip(e))}</small>
+    <span class="be-help">Helped ${e.helped} ${e.helped === 1 ? 'person' : 'people'}</span>
+  </button></li>`).join('')}</ul>${more ? `<button class="btn ghost sm" style="margin-top:10px" data-act="brain-all">Show all ${total} notes</button>` : ''}`;
+}
+function chatHtml(){
+  return U.brain.chat.slice(-3).map(m => `<div class="msg"><p class="mq">${esc(m.q)}</p><div class="ma">${ic('brain')}<div><p>${esc(m.a.text)}</p>
+    <div class="ma-acts">${(m.a.entries || (m.a.entry ? [m.a.entry] : [])).map(id => { const e = brainEntry(id); return e ? `<button class="btn ghost sm" data-act="open-entry" data-id="${id}">${esc(e.title)}</button>` : ''; }).join('')}
+    ${m.a.lane ? `<button class="btn sm" data-act="open-lane" data-id="${m.a.lane}">Open the lane</button>` : ''}
+    ${m.a.skill && LESSONS[m.a.skill] ? `<button class="btn ghost sm" data-act="lesson" data-skill="${esc(m.a.skill)}">5-min lesson</button>` : ''}</div></div></div></div>`).join('');
+}
+function entryDrawer(e){
+  const mine = e.by === S.viewer;
+  const lines = (e.body || '').split('\n');
+  const body = lines.map(l => l.startsWith('- ') ? `<li>${esc(l.slice(2))}</li>` : l.trim() ? `<p>${esc(l)}</p>` : '').join('').replace(/(<li>.*?<\/li>)+/g, m => `<ul>${m}</ul>`);
+  return `<div class="dh-top"><span class="tag ${BTYPE[e.type].cls}">${BTYPE[e.type].label}</span><button class="x" data-act="close" aria-label="Close">${ic('x')}</button></div>
+    <h2 class="dt" id="dlg-title">${esc(e.title)}</h2>
+    <div class="people" style="grid-template-columns:1fr"><div class="pp">${av(e.by)}<div><small>Shared by${e.date ? `, ${esc(e.date)}` : ''}</small><b>${esc(P(e.by).name)}</b></div></div></div>
+    ${e.type === 'draft' ? `<div class="df"><div><small>First draft</small><p>${esc(e.draft)}</p></div><div class="fin2"><small>Final</small><p>${esc(e.final)}</p></div></div>` : ''}
+    <div class="ebody">${body}</div>
+    <div class="lensrow">${e.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}${lens('Fayol: equity, credit where it’s due')}</div>
+    <div class="helped">${ic('heart')}<span>This note has helped <b>${e.helped}</b> ${e.helped === 1 ? 'person' : 'people'}. ${esc(first(e.by))} gets the credit.</span></div>
+    <div class="actions two">
+      ${!mine ? `<button class="btn" data-act="helped" data-id="${e.id}">${ic('heart')}This helped me</button>` : ''}
+      ${e.laneId ? `<button class="btn ghost" data-act="open-lane" data-id="${e.laneId}">Open the lane</button>` : ''}
+    </div>`;
+}
+function shareForm(pre){
+  const types = [['playbook','Playbook: how we do something'],['lesson','Lesson or mistake'],['faq','Answer to a question']];
+  return `<div class="mh"><h2 id="dlg-title">${pre.qid ? 'Answer a question' : 'Share what you learned'}</h2><button class="x" data-act="close" aria-label="Close">${ic('x')}</button></div>
+    <p class="mlead">Lessons and honest mistakes count as much as wins. Sharing adds 2 learning points for the team.</p>
+    <div class="lensrow" style="margin:-8px 0 16px">${lens('Psychological safety')}</div>
+    <div class="field"><span class="flabel" id="sh-t">Type</span><div class="chipsel" role="group" aria-labelledby="sh-t" data-group="stype">${types.map(([k, l]) => `<button type="button" class="txt" aria-pressed="${(pre.type || 'lesson') === k}" data-act="pick" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <div class="field"><label for="sh-title">Title</label><input class="inp" id="sh-title" value="${esc(pre.title || '')}" placeholder="e.g. How we brief a photographer"></div>
+    <div class="field"><label for="sh-body">What should others know?</label><textarea class="inp" id="sh-body" rows="5" placeholder="Steps, what happened, what you changed. Short is fine."></textarea></div>
+    <div class="field"><label for="sh-tags">Tags</label><input class="inp" id="sh-tags" placeholder="e.g. photography, briefs"><span class="hint">Separate with commas. Tags help the Brain find it.</span></div>
+    <p class="err" id="sh-err" hidden></p>
+    <div class="mfoot"><button class="btn ghost" data-act="close">Cancel</button><button class="btn" data-act="save-share" data-q="${esc(pre.qid || '')}">Save to the Brain</button></div>`;
+}
+function askBrain(q){
+  q = (q || '').trim(); if(!q) return;
+  const a = brainAnswer(q);
+  U.brain.chat.push({q, a});
+  render();
+  const inp = $('#brain-input'); if(inp){ inp.value = ''; }
+  $('#brain-chat')?.lastElementChild?.scrollIntoView({block:'nearest', behavior:RM ? 'auto' : 'smooth'});
+}
+
 /* ===========================================================
    Pages
    =========================================================== */
@@ -954,11 +1252,12 @@ const PAGES = {
   lanes:{label:'Lanes', icon:'lanes', view:lanesView},
   growth:{label:'Growth', icon:'growth', view:growthView},
   sprint:{label:'Sprint', icon:'sprint', view:sprintView},
+  brain:{label:'Brain', icon:'brain', view:brainView},
   team:{label:'Team', icon:'team', view:teamView},
   company:{label:'Company', icon:'company', view:companyView},
   inbox:{label:'Inbox', icon:'inbox', view:inboxView}
 };
-const NAV = ['race','lanes','growth','team'];
+const NAV = ['race','lanes','growth','brain','team'];
 const TABS = NAV;
 
 /* ---------- Race ---------- */
@@ -1166,6 +1465,8 @@ function laneDrawer(l){
   if(l.skill && l.status !== 'approved' && LESSONS[l.skill]){
     h += `<button class="rowbtn learn" data-act="lesson" data-skill="${esc(l.skill)}"><span class="ib">${ic('book')}</span><span><b>Learn before you run</b><small>5-minute lesson on ${esc(l.skill)}${exCount ? `, plus ${exCount} great example${exCount > 1 ? 's' : ''} from the team` : ''}</small></span></button>`;
   }
+  const bq = l.skill || l.title, bn = brainSearch(bq).filter(e => e.laneId !== l.id).length;
+  if(bn) h += `<button class="rowbtn brain" data-act="brain-from-lane" data-q="${esc(bq)}"><span class="ib">${ic('brain')}</span><span><b>From the Brain</b><small>${bn} note${bn > 1 ? 's' : ''} from teammates on similar work</small></span></button>`;
   if(isR && l.status !== 'approved' && l.status !== 'review'){
     h += `<button class="rowbtn cramp" data-act="cramp" data-id="${l.id}"><span class="ib">${ic('cramp')}</span><span><b>Cramp: I’m stuck</b><small>Tell ${esc(first(l.coach))} privately. Nothing goes to the group chat.</small></span></button>`;
   }
@@ -1623,6 +1924,8 @@ function renderLayer(){
     else if(L.type === 'stretch') inner = stretchForm();
     else if(L.type === 'thank') inner = thankForm();
     else if(L.type === 'more') inner = moreSheet();
+    else if(L.type === 'entry'){ kind = 'drawer'; const e = brainEntry(L.id); if(!e){ U.layer = null; return renderLayer(); } inner = entryDrawer(e); }
+    else if(L.type === 'share') inner = shareForm(L.pre || {});
     el.innerHTML = `<div class="scrim ${still ? 'still' : ''}" data-act="close"></div><div class="${kind} ${still ? 'still' : ''}" role="dialog" aria-modal="true" aria-labelledby="dlg-title" tabindex="-1"><div class="grip" aria-hidden="true"></div>${inner}</div>`;
     const box = el.querySelector('.drawer,.modal');
     if(still) box.scrollTop = sc;
@@ -1689,10 +1992,38 @@ const A = {
   finish(){ openLayer({type:'finish'}); confetti(); },
   more(){ openLayer({type:'more'}); },
   welcomed(){ S.welcomed = true; save(); render(); },
+  'brain-ask'(){ askBrain($('#brain-input')?.value); },
+  'brain-chip'(t){ askBrain(t.dataset.q); },
+  'brain-filter'(t){ U.brain.filter = t.dataset.id; $$('[data-act=brain-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); $('#brain-list').innerHTML = libList(); },
+  'brain-all'(){ U.brain.all = true; $('#brain-list').innerHTML = libList(); },
+  'open-entry'(t){ openLayer({type:'entry', id:t.dataset.id}); },
+  helped(t){
+    const e = brainEntry(t.dataset.id);
+    if(e.laneId) S.brain.exHelped[e.laneId] = (S.brain.exHelped[e.laneId] || 3) + 1; else S.brain.entries.find(x => x.id === e.id).helped++;
+    S.notes.push({to:e.by, from:S.viewer, text:`${first(S.viewer)} said your note “${e.title}” helped them.`, date:today()});
+    save(); render(); toast(`Thanks sent to ${first(e.by)}. Their note has now helped ${brainEntry(e.id).helped} people.`);
+  },
+  share(){ openLayer({type:'share', pre:{}}); },
+  'answer-q'(t){ const q = S.brain.questions.find(x => x.id === t.dataset.id); openLayer({type:'share', pre:{type:'faq', title:q.text, qid:q.id}}); },
+  'save-share'(t){
+    const type = picked('stype') || 'lesson', title = $('#sh-title').value.trim(), body = $('#sh-body').value.trim();
+    if(!title || !body) return showErr('sh-err', 'Add a title and what others should know.');
+    const tags = $('#sh-tags').value.split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+    S.brain.entries.unshift({id:uid(), type, title, body, tags, by:S.viewer, helped:0, date:today()});
+    if(t.dataset.q) S.brain.questions = S.brain.questions.filter(x => x.id !== t.dataset.q);
+    S.ledger.unshift({id:uid(), kind:'lesson', who:S.viewer, text:`Shared “${title}” in the Brain`, date:today(), parts:{learning:2}});
+    save(); U.layer = null; U.brain.filter = 'all'; U.brain.q = ''; render(); toast('Saved to the Brain. +2 learning points for sharing.');
+  },
+  'auto-next'(t){
+    const a = S.brain.auto[+t.dataset.i]; a.stage = Math.min(4, a.stage + 1);
+    a.note = a.stage === 4 ? 'Runs on its own now. The time goes to bigger work.' : `Now at ${STAGES[a.stage]}. Next: ${STAGES[a.stage + 1]}.`;
+    save(); render(); toast(`${a.task} moved to ${STAGES[a.stage]}. ${first(a.owner)} gets that time back for bigger work.`);
+  },
+  'brain-from-lane'(t){ U.brain.q = t.dataset.q; U.brain.filter = 'all'; U.layer = null; U.page = 'brain'; render(); scrollTo(0, 0); },
   'who-menu'(){ U.menu = !U.menu; renderChrome(); },
   viewer(t){ S.viewer = t.dataset.id; U.menu = false; U.layer = null; save(); render(); toast(`Now viewing as ${P(S.viewer).name}`); },
   lens(){ S.lens = !S.lens; save(); render(); },
-  reset(){ S = seed(); save(); U.layer = null; U.menu = false; U.firstTrack = true; Object.keys(prevPos).forEach(k => delete prevPos[k]); render(); toast('Demo data reset'); },
+  reset(){ S = seed(); ensureBrain(); U.brain = {filter:'all', q:'', chat:[]}; save(); U.layer = null; U.menu = false; U.firstTrack = true; Object.keys(prevPos).forEach(k => delete prevPos[k]); render(); toast('Demo data reset'); },
   pick(t){ $$('button', t.parentElement).forEach(b => b.setAttribute('aria-pressed', String(b === t))); },
 
   unlock(t){
@@ -1823,6 +2154,7 @@ const C = {
   'c-lane'(t){ $('#c-send').textContent = `Send privately to ${first(lane(t.value).coach)}`; }
 };
 const IN = {
+  'brain-q'(t){ U.brain.q = t.value; $('#brain-list').innerHTML = libList(); },
   'f-validate'(){ validateLaneForm(); },
   'kr-validate'(){ validateKR(); },
   ready(t){
@@ -1848,6 +2180,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => { const t = e.target.closest('[data-chg]'); if(t && C[t.dataset.chg]) C[t.dataset.chg](t, e); });
 document.addEventListener('input', e => { const t = e.target.closest('[data-in]'); if(t && IN[t.dataset.in]) IN[t.dataset.in](t, e); });
 document.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && e.target.id === 'brain-input'){ e.preventDefault(); askBrain(e.target.value); return; }
   if(e.key === 'Escape'){ if(U.menu){ U.menu = false; renderChrome(); } else if(U.layer) closeLayer(); return; }
   if((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button][data-act]')){ e.preventDefault(); e.target.click(); }
 });

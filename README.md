@@ -6,7 +6,7 @@ OnTrack helps a start-up that is growing from 5 to 25 people give its Gen Z team
 
 ## How it works
 
-The app has four tabs: Race, Lanes, Growth and Team. The whole team runs one race toward each project's objective. Every task is a lane with one runner who owns it and one coach who approves it. Points go to the team and come from approved work, first-try quality, learning and helping a teammate, never from speed.
+The app has five tabs: Race, Lanes, Growth, Brain and Team. The whole team runs one race toward each project's objective. Every task is a lane with one runner who owns it and one coach who approves it. Points go to the team and come from approved work, first-try quality, learning and helping a teammate, never from speed.
 
 ## Course models inside the app
 
@@ -20,6 +20,7 @@ The app has four tabs: Race, Lanes, Growth and Team. The whole team runs one rac
 | Hawthorne effect | Team tab: anonymous weekly pulse check-in and team results. |
 | Kotter: short-term wins | Race tab, Sprint panel: team score, thank-yous and the Finish sprint podium. |
 | Lewin and ADKAR | Team tab: change journey showing where the company is now. |
+| ADKAR (knowledge, ability) and psychological safety | Brain tab: the company's internal database. Ask the Brain, playbooks, lessons and honest mistakes (sharing earns points), draft-to-final examples, who knows what, private coaching tips, the automation path and open questions. The Brain is a coach, not a judge. |
 
 Use **Theory lens** (sidebar, or your avatar on a phone) to show or hide the theory labels, and switch person to see the app as the founder, a team lead or a new hire.
 
